@@ -1,0 +1,931 @@
+{
+ "0005784d0d255f6652180433936fa2998188_page_1_pg1.pdf": {
+  "s": 3.32,
+  "cpu_s": 6.03
+ },
+ "0005784d0d255f6652180433936fa2998188_page_4_pg1.pdf": {
+  "s": 5.22,
+  "cpu_s": 9.6
+ },
+ "00187fe0533b1e8ddc748adab4924b6f7099_page_10_pg1.pdf": {
+  "s": 5.89,
+  "cpu_s": 10.7
+ },
+ "0083fb2109e58be50aec2eca07fcbfe1230b_page_1_pg1.pdf": {
+  "s": 5.99,
+  "cpu_s": 11.07
+ },
+ "0083fb2109e58be50aec2eca07fcbfe1230b_page_5_pg1.pdf": {
+  "s": 6.58,
+  "cpu_s": 12.19
+ },
+ "0083fb2109e58be50aec2eca07fcbfe1230b_page_8_pg1.pdf": {
+  "s": 4.41,
+  "cpu_s": 8.1
+ },
+ "00922ce2b476b7fd200a009b191af89c84f6_page_2_pg1.pdf": {
+  "s": 2.98,
+  "cpu_s": 5.14
+ },
+ "00945e98ea0970dcffb8f548336df3a0137f_page_3_pg1.pdf": {
+  "s": 3.65,
+  "cpu_s": 6.32
+ },
+ "00945e98ea0970dcffb8f548336df3a0137f_page_4_pg1.pdf": {
+  "s": 3.82,
+  "cpu_s": 6.75
+ },
+ "00945e98ea0970dcffb8f548336df3a0137f_page_5_pg1.pdf": {
+  "s": 4.57,
+  "cpu_s": 8.37
+ },
+ "0097571b436308f563a5808d45d0232255a2_page_4_pg1.pdf": {
+  "s": 3.98,
+  "cpu_s": 7.37
+ },
+ "0097571b436308f563a5808d45d0232255a2_page_6_pg1.pdf": {
+  "s": 3.9,
+  "cpu_s": 7.18
+ },
+ "0097571b436308f563a5808d45d0232255a2_page_7_pg1.pdf": {
+  "s": 3.51,
+  "cpu_s": 6.13
+ },
+ "00d8a44d3066bbc4bd8df149d0dafb96f423_page_1_pg1.pdf": {
+  "s": 3.25,
+  "cpu_s": 5.77
+ },
+ "00d8a44d3066bbc4bd8df149d0dafb96f423_page_3_pg1.pdf": {
+  "s": 3.05,
+  "cpu_s": 5.2
+ },
+ "00e2c7719d58bb49fd4031cce9dcccdddec2_page_1_pg1.pdf": {
+  "s": 3.96,
+  "cpu_s": 7.16
+ },
+ "00e2c7719d58bb49fd4031cce9dcccdddec2_page_2_pg1.pdf": {
+  "s": 4.16,
+  "cpu_s": 7.92
+ },
+ "00e2c7719d58bb49fd4031cce9dcccdddec2_page_4_pg1.pdf": {
+  "s": 4.67,
+  "cpu_s": 8.67
+ },
+ "00e2c7719d58bb49fd4031cce9dcccdddec2_page_6_pg1.pdf": {
+  "s": 3.3,
+  "cpu_s": 5.71
+ },
+ "00f6c2eea6b51fb1bf637b5f8a850588d7e2_page_10_pg1.pdf": {
+  "s": 4.99,
+  "cpu_s": 8.51
+ },
+ "00f6c2eea6b51fb1bf637b5f8a850588d7e2_page_11_pg1.pdf": {
+  "s": 3.34,
+  "cpu_s": 4.54
+ },
+ "00f6c2eea6b51fb1bf637b5f8a850588d7e2_page_13_pg1.pdf": {
+  "s": 4.73,
+  "cpu_s": 9.04
+ },
+ "00f6c2eea6b51fb1bf637b5f8a850588d7e2_page_2_pg1.pdf": {
+  "s": 5.54,
+  "cpu_s": 10.18
+ },
+ "00f6c2eea6b51fb1bf637b5f8a850588d7e2_page_8_pg1.pdf": {
+  "s": 4.69,
+  "cpu_s": 8.42
+ },
+ "01119fb525785eb7153ee600241ff1e01959_page_2_pg1.pdf": {
+  "s": 5.95,
+  "cpu_s": 10.85
+ },
+ "0114396ecb251aa3ebaeaeaed6bd4fe50bd2_page_2_pg1.pdf": {
+  "s": 5.4,
+  "cpu_s": 10.21
+ },
+ "013a3686ef75b4150c07d3ebc510ca2455d6_page_1_pg1.pdf": {
+  "s": 4.77,
+  "cpu_s": 7.97
+ },
+ "013a3686ef75b4150c07d3ebc510ca2455d6_page_3_pg1.pdf": {
+  "s": 5.31,
+  "cpu_s": 9.77
+ },
+ "013a3686ef75b4150c07d3ebc510ca2455d6_page_6_pg1.pdf": {
+  "s": 5.14,
+  "cpu_s": 9.82
+ },
+ "0145bc47f7ca5f8c5ff1a10481207670bcd3_page_11_pg1.pdf": {
+  "s": 3.75,
+  "cpu_s": 6.66
+ },
+ "0145bc47f7ca5f8c5ff1a10481207670bcd3_page_1_pg1.pdf": {
+  "s": 4.65,
+  "cpu_s": 8.85
+ },
+ "0145cc39b04386db908f8d5f080137c91a6e_page_2_pg1.pdf": {
+  "s": 5.44,
+  "cpu_s": 9.36
+ },
+ "01460d3dc3eca92c0d1a17eff846fa682f3d_page_6_pg1.pdf": {
+  "s": 5.0,
+  "cpu_s": 8.75
+ },
+ "01460d3dc3eca92c0d1a17eff846fa682f3d_page_9_pg1.pdf": {
+  "s": 6.72,
+  "cpu_s": 12.72
+ },
+ "01566a951fd40f8c1a4b8190cc3d0f93c393_page_1_pg1.pdf": {
+  "s": 6.08,
+  "cpu_s": 7.95
+ },
+ "01566a951fd40f8c1a4b8190cc3d0f93c393_page_4_pg1.pdf": {
+  "s": 6.97,
+  "cpu_s": 12.76
+ },
+ "01566a951fd40f8c1a4b8190cc3d0f93c393_page_7_pg1.pdf": {
+  "s": 7.32,
+  "cpu_s": 13.64
+ },
+ "01566a951fd40f8c1a4b8190cc3d0f93c393_page_9_pg1.pdf": {
+  "s": 7.56,
+  "cpu_s": 13.65
+ },
+ "019a8841dddeb304774ba62a9f5d8dccb43d_page_1_pg1.pdf": {
+  "s": 7.32,
+  "cpu_s": 13.55
+ },
+ "019a8841dddeb304774ba62a9f5d8dccb43d_page_2_pg1.pdf": {
+  "s": 6.58,
+  "cpu_s": 11.48
+ },
+ "01c9b1f7647262a22ec85b5851d033f84650_page_5_pg1.pdf": {
+  "s": 4.31,
+  "cpu_s": 7.31
+ },
+ "01ed6dcc6a3d0237daa88b293d0c0667df1a_page_12_pg1.pdf": {
+  "s": 4.17,
+  "cpu_s": 5.25
+ },
+ "01ed6dcc6a3d0237daa88b293d0c0667df1a_page_49_pg1.pdf": {
+  "s": 5.09,
+  "cpu_s": 8.73
+ },
+ "01ed6dcc6a3d0237daa88b293d0c0667df1a_page_66_pg1.pdf": {
+  "s": 5.27,
+  "cpu_s": 7.7
+ },
+ "01ed6dcc6a3d0237daa88b293d0c0667df1a_page_67_pg1.pdf": {
+  "s": 4.57,
+  "cpu_s": 7.22
+ },
+ "0208fbb5d6b646f972f4702428ad2cede5c5_page_1_pg1.pdf": {
+  "s": 4.51,
+  "cpu_s": 7.33
+ },
+ "0208fbb5d6b646f972f4702428ad2cede5c5_page_2_pg1.pdf": {
+  "s": 4.97,
+  "cpu_s": 9.44
+ },
+ "0208fbb5d6b646f972f4702428ad2cede5c5_page_3_pg1.pdf": {
+  "s": 3.81,
+  "cpu_s": 7.02
+ },
+ "0208fbb5d6b646f972f4702428ad2cede5c5_page_6_pg1.pdf": {
+  "s": 2.56,
+  "cpu_s": 4.7
+ },
+ "0208fbb5d6b646f972f4702428ad2cede5c5_page_8_pg1.pdf": {
+  "s": 3.44,
+  "cpu_s": 6.23
+ },
+ "0225d691d6da96027cb8edd0c41da512dd36_page_2_pg1.pdf": {
+  "s": 3.51,
+  "cpu_s": 6.57
+ },
+ "027880a87e3c2ad4cf8c05f477597c0c6da7_page_3_pg1.pdf": {
+  "s": 5.06,
+  "cpu_s": 9.6
+ },
+ "027880a87e3c2ad4cf8c05f477597c0c6da7_page_6_pg1.pdf": {
+  "s": 3.01,
+  "cpu_s": 5.35
+ },
+ "027880a87e3c2ad4cf8c05f477597c0c6da7_page_7_pg1.pdf": {
+  "s": 4.89,
+  "cpu_s": 8.9
+ },
+ "027c390510b2fd3364f5a382f2bc304af018_page_1_pg1.pdf": {
+  "s": 4.1,
+  "cpu_s": 7.49
+ },
+ "027c390510b2fd3364f5a382f2bc304af018_page_2_pg1.pdf": {
+  "s": 4.99,
+  "cpu_s": 8.97
+ },
+ "027c390510b2fd3364f5a382f2bc304af018_page_3_pg1.pdf": {
+  "s": 3.99,
+  "cpu_s": 7.12
+ },
+ "027c390510b2fd3364f5a382f2bc304af018_page_4_pg1.pdf": {
+  "s": 3.79,
+  "cpu_s": 6.93
+ },
+ "027c390510b2fd3364f5a382f2bc304af018_page_8_pg1.pdf": {
+  "s": 5.32,
+  "cpu_s": 10.11
+ },
+ "028649690bbc67fe3ba040b4b2bf6c37f487_page_18_pg1.pdf": {
+  "s": 4.2,
+  "cpu_s": 7.67
+ },
+ "028649690bbc67fe3ba040b4b2bf6c37f487_page_21_pg1.pdf": {
+  "s": 2.69,
+  "cpu_s": 4.91
+ },
+ "028649690bbc67fe3ba040b4b2bf6c37f487_page_22_pg1.pdf": {
+  "s": 2.89,
+  "cpu_s": 4.81
+ },
+ "028649690bbc67fe3ba040b4b2bf6c37f487_page_29_pg1.pdf": {
+  "s": 1.96,
+  "cpu_s": 3.39
+ },
+ "028649690bbc67fe3ba040b4b2bf6c37f487_page_9_pg1.pdf": {
+  "s": 3.85,
+  "cpu_s": 7.17
+ },
+ "028b869f7c53f2698a66f1bc92c5dea0f2f8_page_3_pg1.pdf": {
+  "s": 4.51,
+  "cpu_s": 8.26
+ },
+ "028b869f7c53f2698a66f1bc92c5dea0f2f8_page_4_pg1.pdf": {
+  "s": 3.55,
+  "cpu_s": 6.04
+ },
+ "02943986dff2d4a84b7c2dd81abfc51fceea_page_13_pg1.pdf": {
+  "s": 4.19,
+  "cpu_s": 7.81
+ },
+ "02943986dff2d4a84b7c2dd81abfc51fceea_page_16_pg1.pdf": {
+  "s": 4.1,
+  "cpu_s": 7.62
+ },
+ "02943986dff2d4a84b7c2dd81abfc51fceea_page_21_pg1.pdf": {
+  "s": 3.72,
+  "cpu_s": 7.04
+ },
+ "02943986dff2d4a84b7c2dd81abfc51fceea_page_3_pg1.pdf": {
+  "s": 3.9,
+  "cpu_s": 7.34
+ },
+ "02943986dff2d4a84b7c2dd81abfc51fceea_page_5_pg1.pdf": {
+  "s": 3.77,
+  "cpu_s": 6.98
+ },
+ "02943986dff2d4a84b7c2dd81abfc51fceea_page_7_pg1.pdf": {
+  "s": 4.53,
+  "cpu_s": 8.42
+ },
+ "02943986dff2d4a84b7c2dd81abfc51fceea_page_9_pg1.pdf": {
+  "s": 3.86,
+  "cpu_s": 6.94
+ },
+ "029803ab2f7f83ba727beb70e137fbaad682_page_2_pg1.pdf": {
+  "s": 3.48,
+  "cpu_s": 6.14
+ },
+ "02a3e23da54b82c414d272051b0b5d8f44d8_page_12_pg1.pdf": {
+  "s": 3.82,
+  "cpu_s": 6.96
+ },
+ "02a3e23da54b82c414d272051b0b5d8f44d8_page_14_pg1.pdf": {
+  "s": 3.86,
+  "cpu_s": 7.03
+ },
+ "02a3e23da54b82c414d272051b0b5d8f44d8_page_16_pg1.pdf": {
+  "s": 4.42,
+  "cpu_s": 7.92
+ },
+ "02a3e23da54b82c414d272051b0b5d8f44d8_page_17_pg1.pdf": {
+  "s": 4.13,
+  "cpu_s": 7.46
+ },
+ "02a3e23da54b82c414d272051b0b5d8f44d8_page_3_pg1.pdf": {
+  "s": 3.41,
+  "cpu_s": 6.06
+ },
+ "02e31046996b59b4997b8413f09ae163ade5_page_10_pg1.pdf": {
+  "s": 5.74,
+  "cpu_s": 10.59
+ },
+ "02e31046996b59b4997b8413f09ae163ade5_page_2_pg1.pdf": {
+  "s": 5.14,
+  "cpu_s": 9.28
+ },
+ "02e31046996b59b4997b8413f09ae163ade5_page_5_pg1.pdf": {
+  "s": 4.54,
+  "cpu_s": 8.1
+ },
+ "02ef468d6658a2cc7878397e68640fe0357f_page_5_pg1.pdf": {
+  "s": 4.06,
+  "cpu_s": 7.55
+ },
+ "0301cb032c92b9b49cbce64def4c292c277b_page_1_pg1.pdf": {
+  "s": 4.4,
+  "cpu_s": 7.75
+ },
+ "031262e6346a8b7db19239800839b132c1ce_page_13_pg1.pdf": {
+  "s": 4.7,
+  "cpu_s": 8.39
+ },
+ "031262e6346a8b7db19239800839b132c1ce_page_8_pg1.pdf": {
+  "s": 4.67,
+  "cpu_s": 8.26
+ },
+ "031a888e402c82517f213222ae97147dd7dc_page_1_pg1.pdf": {
+  "s": 4.62,
+  "cpu_s": 8.49
+ },
+ "031a888e402c82517f213222ae97147dd7dc_page_2_pg1.pdf": {
+  "s": 4.45,
+  "cpu_s": 8.23
+ },
+ "031a888e402c82517f213222ae97147dd7dc_page_3_pg1.pdf": {
+  "s": 4.97,
+  "cpu_s": 9.35
+ },
+ "0353b31c0381513a685be1878f8fad7d01d6_page_5_pg1.pdf": {
+  "s": 5.3,
+  "cpu_s": 9.97
+ },
+ "038650c9dfd95e7495d0c4d301d9dcca735a_page_1_pg1.pdf": {
+  "s": 5.65,
+  "cpu_s": 10.4
+ },
+ "03b953c18a4f7d2bbe390940dec839395cdd_page_18_pg1.pdf": {
+  "s": 5.37,
+  "cpu_s": 9.13
+ },
+ "03b953c18a4f7d2bbe390940dec839395cdd_page_19_pg1.pdf": {
+  "s": 4.66,
+  "cpu_s": 8.21
+ },
+ "03b953c18a4f7d2bbe390940dec839395cdd_page_20_pg1.pdf": {
+  "s": 3.85,
+  "cpu_s": 7.18
+ },
+ "03b953c18a4f7d2bbe390940dec839395cdd_page_29_pg1.pdf": {
+  "s": 2.81,
+  "cpu_s": 4.85
+ },
+ "03b953c18a4f7d2bbe390940dec839395cdd_page_30_pg1.pdf": {
+  "s": 5.26,
+  "cpu_s": 9.96
+ },
+ "03b953c18a4f7d2bbe390940dec839395cdd_page_31_pg1.pdf": {
+  "s": 3.62,
+  "cpu_s": 6.78
+ },
+ "03b953c18a4f7d2bbe390940dec839395cdd_page_37_pg1.pdf": {
+  "s": 5.64,
+  "cpu_s": 10.23
+ },
+ "03ccfe8bb1096e76dd5c186c3ae24d5fe8ec_pg1.pdf": {
+  "s": 3.84,
+  "cpu_s": 6.89
+ },
+ "03e922d514407b071d31bfa0121f23d9ecff_page_2_pg1.pdf": {
+  "s": 5.76,
+  "cpu_s": 10.73
+ },
+ "04af23cb9eaaaf1b0462bafa176d0c0c315b_page_5_pg1.pdf": {
+  "s": 4.77,
+  "cpu_s": 8.72
+ },
+ "04af23cb9eaaaf1b0462bafa176d0c0c315b_page_6_pg1.pdf": {
+  "s": 3.51,
+  "cpu_s": 5.93
+ },
+ "04e85af12e0a127ebe1a8875250b0f3ab052_page_1_pg1.pdf": {
+  "s": 3.89,
+  "cpu_s": 7.04
+ },
+ "04e85af12e0a127ebe1a8875250b0f3ab052_page_2_pg1.pdf": {
+  "s": 4.32,
+  "cpu_s": 8.09
+ },
+ "04e88521bffcae275b79ed2c89e24c1f8855_page_1_pg1.pdf": {
+  "s": 2.94,
+  "cpu_s": 5.52
+ },
+ "04e88521bffcae275b79ed2c89e24c1f8855_page_2_pg1.pdf": {
+  "s": 4.16,
+  "cpu_s": 7.08
+ },
+ "04f8254ed1a74096fc98c7e069af79fc9fcf_pg1.pdf": {
+  "s": 3.61,
+  "cpu_s": 6.28
+ },
+ "0514f6672af23035c53e13fa9f5d7e17e4a4_page_18_pg1.pdf": {
+  "s": 4.78,
+  "cpu_s": 8.15
+ },
+ "0514f6672af23035c53e13fa9f5d7e17e4a4_page_4_pg1.pdf": {
+  "s": 6.04,
+  "cpu_s": 11.64
+ },
+ "055c2edec4677b71f7bb6a759ebacc701bb1_page_4_pg1.pdf": {
+  "s": 4.68,
+  "cpu_s": 8.56
+ },
+ "056112089988fe1892ffa833c0a8b2790e47_page_3_pg1.pdf": {
+  "s": 4.11,
+  "cpu_s": 7.4
+ },
+ "05a0e5bc2881eb1d246b2e41906bf8b24de2_page_3_pg1.pdf": {
+  "s": 4.07,
+  "cpu_s": 7.64
+ },
+ "05aa71fa77e07bccb443ef4fd28dde3ecfd6_page_12_pg1.pdf": {
+  "s": 8.88,
+  "cpu_s": 15.54
+ },
+ "05aa71fa77e07bccb443ef4fd28dde3ecfd6_page_4_pg1.pdf": {
+  "s": 4.48,
+  "cpu_s": 7.08
+ },
+ "05aa71fa77e07bccb443ef4fd28dde3ecfd6_page_7_pg1.pdf": {
+  "s": 4.23,
+  "cpu_s": 7.71
+ },
+ "05eac72b90295dbb76786d1fe5e2fe0db27d_page_6_pg1.pdf": {
+  "s": 7.45,
+  "cpu_s": 13.92
+ },
+ "06032fa18b312e3f7186a1cbd6c11cc4b1a4_page_13_pg1.pdf": {
+  "s": 3.0,
+  "cpu_s": 4.49
+ },
+ "06125479b00df48e91fe2fb616292d14116d_page_4_pg1.pdf": {
+  "s": 9.35,
+  "cpu_s": 11.26
+ },
+ "0621a0090414e4681e90a4e1ea543acca910_page_11_pg1.pdf": {
+  "s": 3.94,
+  "cpu_s": 6.32
+ },
+ "0621a0090414e4681e90a4e1ea543acca910_page_18_pg1.pdf": {
+  "s": 5.39,
+  "cpu_s": 10.26
+ },
+ "0621a0090414e4681e90a4e1ea543acca910_page_20_pg1.pdf": {
+  "s": 6.06,
+  "cpu_s": 11.11
+ },
+ "0621a0090414e4681e90a4e1ea543acca910_page_31_pg1.pdf": {
+  "s": 4.36,
+  "cpu_s": 8.02
+ },
+ "0621a0090414e4681e90a4e1ea543acca910_page_33_pg1.pdf": {
+  "s": 5.33,
+  "cpu_s": 9.35
+ },
+ "0621a0090414e4681e90a4e1ea543acca910_page_34_pg1.pdf": {
+  "s": 5.31,
+  "cpu_s": 8.84
+ },
+ "0621a0090414e4681e90a4e1ea543acca910_page_4_pg1.pdf": {
+  "s": 3.49,
+  "cpu_s": 6.4
+ },
+ "0621a0090414e4681e90a4e1ea543acca910_page_8_pg1.pdf": {
+  "s": 4.35,
+  "cpu_s": 7.37
+ },
+ "065d792cf3923fc76a17183cfd13480cd51d_page_1_pg1.pdf": {
+  "s": 3.21,
+  "cpu_s": 4.98
+ },
+ "065d792cf3923fc76a17183cfd13480cd51d_page_8_pg1.pdf": {
+  "s": 4.07,
+  "cpu_s": 7.62
+ },
+ "065d792cf3923fc76a17183cfd13480cd51d_page_9_pg1.pdf": {
+  "s": 3.08,
+  "cpu_s": 5.73
+ },
+ "068682d533c39f817bd7855be4760d9a56ef_page_1_pg1.pdf": {
+  "s": 4.23,
+  "cpu_s": 8.0
+ },
+ "068682d533c39f817bd7855be4760d9a56ef_page_3_pg1.pdf": {
+  "s": 4.71,
+  "cpu_s": 8.85
+ },
+ "069577d83be73a2373200ada5599eb824c95_page_2_pg1.pdf": {
+  "s": 4.3,
+  "cpu_s": 7.39
+ },
+ "06ba2a90e81d76b586e6b884bf67133012a9_page_14_pg1.pdf": {
+  "s": 7.17,
+  "cpu_s": 13.09
+ },
+ "06ba2a90e81d76b586e6b884bf67133012a9_page_16_pg1.pdf": {
+  "s": 6.66,
+  "cpu_s": 12.76
+ },
+ "06ba2a90e81d76b586e6b884bf67133012a9_page_8_pg1.pdf": {
+  "s": 5.12,
+  "cpu_s": 8.64
+ },
+ "06c4bdabd51644320829c59e425e2350493b_page_7_pg1.pdf": {
+  "s": 5.23,
+  "cpu_s": 9.65
+ },
+ "06dda119744c1212fbb39a789dc34f023f6c_page_4_pg1.pdf": {
+  "s": 4.54,
+  "cpu_s": 8.28
+ },
+ "06df5e530c2ccb0310a3205586a37d4b9b7d_page_4_pg1.pdf": {
+  "s": 7.63,
+  "cpu_s": 13.52
+ },
+ "06df5e530c2ccb0310a3205586a37d4b9b7d_page_5_pg1.pdf": {
+  "s": 6.51,
+  "cpu_s": 11.94
+ },
+ "07070be1377058b90fd5fce677361eda4e3f_page_9_pg1.pdf": {
+  "s": 4.69,
+  "cpu_s": 8.76
+ },
+ "070ad839eef2587442b064a135bbf8cbea3d_page_4_pg1.pdf": {
+  "s": 4.9,
+  "cpu_s": 8.6
+ },
+ "075cc4e94eb8bdd518b96fc27aaef00a64c8_page_11_pg1.pdf": {
+  "s": 3.83,
+  "cpu_s": 6.79
+ },
+ "075cc4e94eb8bdd518b96fc27aaef00a64c8_page_13_pg1.pdf": {
+  "s": 3.9,
+  "cpu_s": 6.82
+ },
+ "07619750fcfe3caff8ec82642ac2449b490a_page_1_pg1.pdf": {
+  "s": 3.87,
+  "cpu_s": 7.24
+ },
+ "07c14b471fd33c56b988cc7a58dae211d16f_page_13_pg1.pdf": {
+  "s": 6.07,
+  "cpu_s": 10.79
+ },
+ "07c14b471fd33c56b988cc7a58dae211d16f_page_14_pg1.pdf": {
+  "s": 5.51,
+  "cpu_s": 10.29
+ },
+ "07c14b471fd33c56b988cc7a58dae211d16f_page_9_pg1.pdf": {
+  "s": 5.87,
+  "cpu_s": 10.04
+ },
+ "07f4d706dd1736e247163f0128702c65bdd8_page_1_pg1.pdf": {
+  "s": 5.67,
+  "cpu_s": 8.39
+ },
+ "07f4d706dd1736e247163f0128702c65bdd8_page_2_pg1.pdf": {
+  "s": 6.0,
+  "cpu_s": 11.63
+ },
+ "07f4d706dd1736e247163f0128702c65bdd8_page_7_pg1.pdf": {
+  "s": 3.33,
+  "cpu_s": 6.32
+ },
+ "081875a1035e34dee439b9a2a3a55e319405_page_13_pg1.pdf": {
+  "s": 2.91,
+  "cpu_s": 5.32
+ },
+ "081875a1035e34dee439b9a2a3a55e319405_page_16_pg1.pdf": {
+  "s": 3.28,
+  "cpu_s": 5.99
+ },
+ "081875a1035e34dee439b9a2a3a55e319405_page_17_pg1.pdf": {
+  "s": 5.28,
+  "cpu_s": 7.37
+ },
+ "081875a1035e34dee439b9a2a3a55e319405_page_19_pg1.pdf": {
+  "s": 3.07,
+  "cpu_s": 5.58
+ },
+ "081875a1035e34dee439b9a2a3a55e319405_page_20_pg1.pdf": {
+  "s": 2.95,
+  "cpu_s": 4.95
+ },
+ "081875a1035e34dee439b9a2a3a55e319405_page_22_pg1.pdf": {
+  "s": 3.15,
+  "cpu_s": 5.95
+ },
+ "081875a1035e34dee439b9a2a3a55e319405_page_32_pg1.pdf": {
+  "s": 2.93,
+  "cpu_s": 5.33
+ },
+ "081875a1035e34dee439b9a2a3a55e319405_page_38_pg1.pdf": {
+  "s": 3.86,
+  "cpu_s": 7.0
+ },
+ "081875a1035e34dee439b9a2a3a55e319405_page_47_pg1.pdf": {
+  "s": 5.69,
+  "cpu_s": 9.86
+ },
+ "081875a1035e34dee439b9a2a3a55e319405_page_4_pg1.pdf": {
+  "s": 3.9,
+  "cpu_s": 6.68
+ },
+ "0845863d27c84b14011e17a388821525e783_page_12_pg1.pdf": {
+  "s": 5.54,
+  "cpu_s": 10.37
+ },
+ "0845863d27c84b14011e17a388821525e783_page_16_pg1.pdf": {
+  "s": 8.62,
+  "cpu_s": 15.56
+ },
+ "0845863d27c84b14011e17a388821525e783_page_4_pg1.pdf": {
+  "s": 6.64,
+  "cpu_s": 12.72
+ },
+ "0845863d27c84b14011e17a388821525e783_page_6_pg1.pdf": {
+  "s": 2.78,
+  "cpu_s": 5.15
+ },
+ "0853d8a05fd1e839887d4bc3004a6770cb7b_page_2_pg1.pdf": {
+  "s": 3.92,
+  "cpu_s": 7.17
+ },
+ "0853d8a05fd1e839887d4bc3004a6770cb7b_page_4_pg1.pdf": {
+  "s": 4.85,
+  "cpu_s": 7.88
+ },
+ "08742748046a770dbea7ee3f3eddd56403cc_page_6_pg1.pdf": {
+  "s": 2.57,
+  "cpu_s": 4.43
+ },
+ "08c9eac4149a44cf8eed7cf1466ce8afa6b7_page_1_pg1.pdf": {
+  "s": 2.25,
+  "cpu_s": 3.82
+ },
+ "0904c7071324813f138e96ed004bbc613748_page_4_pg1.pdf": {
+  "s": 4.87,
+  "cpu_s": 9.1
+ },
+ "0904c7071324813f138e96ed004bbc613748_page_5_pg1.pdf": {
+  "s": 3.66,
+  "cpu_s": 6.92
+ },
+ "0904c7071324813f138e96ed004bbc613748_page_6_pg1.pdf": {
+  "s": 5.31,
+  "cpu_s": 10.12
+ },
+ "0925342e1efabb7957efa34203f65d3cbc4d_page_4_pg1.pdf": {
+  "s": 3.34,
+  "cpu_s": 5.95
+ },
+ "0925342e1efabb7957efa34203f65d3cbc4d_page_6_pg1.pdf": {
+  "s": 3.96,
+  "cpu_s": 7.38
+ },
+ "0925342e1efabb7957efa34203f65d3cbc4d_page_9_pg1.pdf": {
+  "s": 1.38,
+  "cpu_s": 2.3
+ },
+ "09ac1db942438dae64173e212f89d3de93b6_page_10_pg1.pdf": {
+  "s": 1.79,
+  "cpu_s": 3.11
+ },
+ "09f801e3a2ec90ef456d34ad571a46f36fce_page_18_pg1.pdf": {
+  "s": 2.71,
+  "cpu_s": 5.01
+ },
+ "09f801e3a2ec90ef456d34ad571a46f36fce_page_23_pg1.pdf": {
+  "s": 2.28,
+  "cpu_s": 4.11
+ },
+ "09f801e3a2ec90ef456d34ad571a46f36fce_page_24_pg1.pdf": {
+  "s": 1.78,
+  "cpu_s": 3.0
+ },
+ "09f801e3a2ec90ef456d34ad571a46f36fce_page_26_pg1.pdf": {
+  "s": 2.14,
+  "cpu_s": 3.83
+ },
+ "09f801e3a2ec90ef456d34ad571a46f36fce_page_27_pg1.pdf": {
+  "s": 2.07,
+  "cpu_s": 3.71
+ },
+ "09f801e3a2ec90ef456d34ad571a46f36fce_page_35_pg1.pdf": {
+  "s": 2.94,
+  "cpu_s": 5.5
+ },
+ "09f801e3a2ec90ef456d34ad571a46f36fce_page_36_pg1.pdf": {
+  "s": 2.16,
+  "cpu_s": 3.9
+ },
+ "09f801e3a2ec90ef456d34ad571a46f36fce_page_3_pg1.pdf": {
+  "s": 2.5,
+  "cpu_s": 4.15
+ },
+ "09f801e3a2ec90ef456d34ad571a46f36fce_page_40_pg1.pdf": {
+  "s": 2.52,
+  "cpu_s": 4.71
+ },
+ "09f801e3a2ec90ef456d34ad571a46f36fce_page_42_pg1.pdf": {
+  "s": 2.42,
+  "cpu_s": 3.86
+ },
+ "09f801e3a2ec90ef456d34ad571a46f36fce_page_5_pg1.pdf": {
+  "s": 2.54,
+  "cpu_s": 3.72
+ },
+ "09f801e3a2ec90ef456d34ad571a46f36fce_page_6_pg1.pdf": {
+  "s": 2.22,
+  "cpu_s": 2.84
+ },
+ "09f90a8fad0997f7cf454cbcbe79cab3bc0f_page_1_pg1.pdf": {
+  "s": 4.24,
+  "cpu_s": 7.8
+ },
+ "09f90a8fad0997f7cf454cbcbe79cab3bc0f_page_2_pg1.pdf": {
+  "s": 4.21,
+  "cpu_s": 7.77
+ },
+ "09f90a8fad0997f7cf454cbcbe79cab3bc0f_page_7_pg1.pdf": {
+  "s": 4.09,
+  "cpu_s": 7.66
+ },
+ "0a2b678b6c6825364a5a18154dd59064922e_page_1_pg1.pdf": {
+  "s": 3.55,
+  "cpu_s": 6.65
+ },
+ "0a2b678b6c6825364a5a18154dd59064922e_page_8_pg1.pdf": {
+  "s": 1.66,
+  "cpu_s": 2.64
+ },
+ "0a6b833c50bc059f767492f394fe06302113_page_3_pg1.pdf": {
+  "s": 4.46,
+  "cpu_s": 8.44
+ },
+ "0a6b833c50bc059f767492f394fe06302113_page_4_pg1.pdf": {
+  "s": 3.12,
+  "cpu_s": 5.82
+ },
+ "0a6b833c50bc059f767492f394fe06302113_page_8_pg1.pdf": {
+  "s": 2.4,
+  "cpu_s": 4.31
+ },
+ "0a7e813e2010ecd8239725c32c859fe00c92_page_2_pg1.pdf": {
+  "s": 4.74,
+  "cpu_s": 6.48
+ },
+ "0ad649e2f8ae7693c5cebe066451b7c22dc2_page_7_pg1.pdf": {
+  "s": 3.46,
+  "cpu_s": 5.79
+ },
+ "0b045ab838c05c4ff1ac844caf826f8f368d_page_12_pg1.pdf": {
+  "s": 2.73,
+  "cpu_s": 4.84
+ },
+ "0b045ab838c05c4ff1ac844caf826f8f368d_page_18_pg1.pdf": {
+  "s": 1.84,
+  "cpu_s": 2.98
+ },
+ "0b045ab838c05c4ff1ac844caf826f8f368d_page_20_pg1.pdf": {
+  "s": 3.02,
+  "cpu_s": 5.09
+ },
+ "0b045ab838c05c4ff1ac844caf826f8f368d_page_26_pg1.pdf": {
+  "s": 2.37,
+  "cpu_s": 4.02
+ },
+ "0b045ab838c05c4ff1ac844caf826f8f368d_page_27_pg1.pdf": {
+  "s": 2.38,
+  "cpu_s": 4.05
+ },
+ "0b045ab838c05c4ff1ac844caf826f8f368d_page_2_pg1.pdf": {
+  "s": 3.39,
+  "cpu_s": 5.84
+ },
+ "0b045ab838c05c4ff1ac844caf826f8f368d_page_30_pg1.pdf": {
+  "s": 2.77,
+  "cpu_s": 4.63
+ },
+ "0b045ab838c05c4ff1ac844caf826f8f368d_page_32_pg1.pdf": {
+  "s": 3.45,
+  "cpu_s": 5.74
+ },
+ "0b128decb905a38700baf486672b8634c308_page_4_pg1.pdf": {
+  "s": 4.2,
+  "cpu_s": 7.46
+ },
+ "0b2e551bbc33b030f810311118e2088d7ae3_page_12_pg1.pdf": {
+  "s": 5.11,
+  "cpu_s": 9.31
+ },
+ "0b2e551bbc33b030f810311118e2088d7ae3_page_9_pg1.pdf": {
+  "s": 6.23,
+  "cpu_s": 11.05
+ },
+ "0b65b6a5c9e4533f7c7859dcbb1eede86907_page_4_pg1.pdf": {
+  "s": 4.7,
+  "cpu_s": 8.62
+ },
+ "0be9ba925bc2e3164ce649b02e3e29a07239_page_5_pg1.pdf": {
+  "s": 3.72,
+  "cpu_s": 6.9
+ },
+ "0be9ba925bc2e3164ce649b02e3e29a07239_page_6_pg1.pdf": {
+  "s": 3.48,
+  "cpu_s": 6.52
+ },
+ "0c6c8f76cdecc74698360d34af4d58e721a0_page_1_pg1.pdf": {
+  "s": 4.72,
+  "cpu_s": 8.96
+ },
+ "0cf93d937e0f519965d4ff67daec8dd5dea1_page_5_pg1.pdf": {
+  "s": 5.28,
+  "cpu_s": 9.44
+ },
+ "0d7383fad5205f1faaacd0713f4f08509af5_page_5_pg1.pdf": {
+  "s": 3.01,
+  "cpu_s": 5.35
+ },
+ "0d767c7cab3af7117e33d74252a524497957_page_4_pg1.pdf": {
+  "s": 3.49,
+  "cpu_s": 6.3
+ },
+ "0d7f2cbc54e1b8e58b42a867c3f7620bcd29_page_6_pg1.pdf": {
+  "s": 2.34,
+  "cpu_s": 4.19
+ },
+ "0d7f2cbc54e1b8e58b42a867c3f7620bcd29_page_8_pg1.pdf": {
+  "s": 2.92,
+  "cpu_s": 5.23
+ },
+ "0d7f2cbc54e1b8e58b42a867c3f7620bcd29_page_9_pg1.pdf": {
+  "s": 1.53,
+  "cpu_s": 2.73
+ },
+ "0d9d4b3a193997395043b891eb0e9370a567_page_5_pg1.pdf": {
+  "s": 5.42,
+  "cpu_s": 10.36
+ },
+ "0da8fcaacd0a502c317f9d222a55ffbb81e1_page_7_pg1.pdf": {
+  "s": 3.1,
+  "cpu_s": 4.11
+ },
+ "0dd31f954c25db440baccc3245daf51b4b55_page_1_pg1.pdf": {
+  "s": 2.83,
+  "cpu_s": 4.93
+ },
+ "0dd31f954c25db440baccc3245daf51b4b55_page_2_pg1.pdf": {
+  "s": 1.99,
+  "cpu_s": 2.96
+ },
+ "0e1cdcf74d42cf251ad3e6127439c537599c_page_5_pg1.pdf": {
+  "s": 5.06,
+  "cpu_s": 9.5
+ },
+ "0e55e3b633484f27fbc4c179795f23d49ce6_page_3_pg1.pdf": {
+  "s": 4.59,
+  "cpu_s": 8.54
+ },
+ "0e55e3b633484f27fbc4c179795f23d49ce6_page_4_pg1.pdf": {
+  "s": 4.41,
+  "cpu_s": 7.74
+ },
+ "0e55e3b633484f27fbc4c179795f23d49ce6_page_5_pg1.pdf": {
+  "s": 4.33,
+  "cpu_s": 7.87
+ },
+ "0e5f0c3447c4f1335b330d58b5e14d6f15b1_page_1_pg1.pdf": {
+  "s": 4.02,
+  "cpu_s": 7.63
+ },
+ "0e5f0c3447c4f1335b330d58b5e14d6f15b1_page_2_pg1.pdf": {
+  "s": 3.2,
+  "cpu_s": 6.06
+ },
+ "0e5f0c3447c4f1335b330d58b5e14d6f15b1_page_4_pg1.pdf": {
+  "s": 4.11,
+  "cpu_s": 7.87
+ },
+ "0e5f0c3447c4f1335b330d58b5e14d6f15b1_page_7_pg1.pdf": {
+  "s": 5.58,
+  "cpu_s": 10.26
+ },
+ "0e5f0c3447c4f1335b330d58b5e14d6f15b1_page_8_pg1.pdf": {
+  "s": 4.12,
+  "cpu_s": 7.76
+ },
+ "_run": {
+  "cpus": 4,
+  "peak_rss_mb": 660,
+  "side_by_side": true
+ }
+}

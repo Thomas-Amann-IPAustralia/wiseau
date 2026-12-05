@@ -1,0 +1,120 @@
+MARKING:YP-61 
+YUNG-LI 
+21~~ BS1363/A (8) 0 ~APPR.BY ASTA LIC 839 
+MADE 
+IN CHINA 
+o FUSED o 
+NO. 
+SPECIFICATION 
+QTY 
+REMARK 
+1 
+H05VV-F 3G 1.0mm2 BLACK 
+lPC 
+2 
+YP-61 PVC PLASTIC:60P BLACK 
+54g/PC 
+3 
+FRAME: BLACK 
+IPC 
+4 
+FUSE LID: BLACK 
+IPC 
+5 
+FRAME LID 
+lPC 
+6 
+FUSE:lOA 
+IPC 
+7 
+SLEEVE WHITE 
+IPC 
+8 
+YC-12 INNER BODY 
+IPC 
+9 
+TER:97740BS-0 
+3PCS 
+10 
+YC-12 PVC PLASTIC:50P BLACK 
+18g/PC 
+11 
+MINI TIE:L=l30mm BLACK 
+lPC 
+12 
+LABEL:135*35mm 
+IPC 
+LABEL-801 
+13 
+ZIP BAG:250X110X0.06mm 
+!PC 
+1830±50 
+SASO 2203 
+/, 
+.._ 
+R304886 
+~ 
+~o@ NSW22012 
+·1 
+BROWN 
+GRN/YEL 
+BLUE 
+200±20 
+z l8 
+(/) 
+"" 
+N 
+N 
+0 
+0 
+@> 
+N 
+ED LABEL 
+135mm 
+] 
+~ 
+Product: Non-rewireable fused plug 
+ii.~ 
+Brand Name: YUNG LI 
+Model: YP-61 
+i!I. ' • 
+Electrical Rating: 10A 250V-
+\\,\J· •• 
+Test Method: IEC 60884-1 :2002+A 1 :2006+A2:2013 
+E 
+0012-,~& 
+Manufacturer: YUNG LI CO., LTD 
+• \','& 
+;\e \'l~'o-~~}1,\\ 
+S'D-~'9 
+\'l,\\x:i \ 
+s~ 
+APPROVED 
+DATE 
+TOLERANCE 
+DATE 
+SPDS 
+>0±0.30 
+CHECKED 
+>L0±0.50 
+DRAWN 
+SUKI 
+DATE 16. 09.30 
+CUSTOMER 
+>10.0±1.0 
+>20.0±2. 0 
+TYPE 
+YP-61/YC-12 
+PIN 
+P-6112-06B-1. 0-GMark 
+Angle: 
+MATERIAL 
+UNIT 
+mm 
+±1' 
+DRAWING NO. CY-B0212-04 
+REV 
+B 
+P. V.C 
+SCALE 
+♦ E3-

@@ -63,8 +63,17 @@ def main() -> None:
 
     name, env = ENGINES[args.engine]
     os.environ.update(env)
+    # As in the image: the models come from the local cache (fetch_table_models.py),
+    # never from the network mid-run.
+    os.environ.setdefault("HF_HUB_OFFLINE", "1")
     sys.path.insert(0, str(ROOT / "backend"))
     from parsers import file_parser
+    if args.engine == "accurate":
+        # A model pass that cannot load is skipped silently by design; here that
+        # would score a different engine, so load both models up front and fail.
+        from parsers import layout, tables
+        tables._load()
+        layout._load()
 
     src_root = DATA / ("image_only" if args.input == "image-only" else "bench/pdfs")
     label = args.engine + ("" if args.input == "image-only" else "@published")

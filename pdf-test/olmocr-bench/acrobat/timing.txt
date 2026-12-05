@@ -1,0 +1,10 @@
+Adobe Acrobat (64-bit) 26 Paper Capture, "Recognize text", stopwatch times
+reported by the user on 2026-12-05 (same laptop as pdf-test/acrobat-pdf/:
+i7-1185G7, 4 cores / 8 threads, 32 GB). old_scans-1 was not run.
+
+tables-1_AA-OCR          = 02:24   (146 pages)
+tables-2_AA-OCR          = 03:37   (42 pages)
+multi_column-1_AA-OCR    = 02:16   (92 pages)
+multi_column-2_AA-OCR    = 01:42   (93 pages)
+multi_column-3_AA-OCR    = 01:01   (46 pages)
+long_tiny_text-1_AA-OCR  = 02:41   (62 pages)

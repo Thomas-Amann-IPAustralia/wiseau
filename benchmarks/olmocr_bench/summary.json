@@ -1,0 +1,253 @@
+{
+ "scores": {
+  "fast": {
+   "multi_column": {
+    "score": 0.5147,
+    "ci95": [
+     0.4808,
+     0.5452
+    ],
+    "tests": 884,
+    "pages": 231,
+    "baseline": 1.0,
+    "by_type": {
+     "baseline": 1.0,
+     "order": 0.5147
+    }
+   },
+   "tables": {
+    "score": 0.0029,
+    "ci95": [
+     0.0,
+     0.0069
+    ],
+    "tests": 1020,
+    "pages": 188,
+    "baseline": 1.0,
+    "by_type": {
+     "baseline": 1.0,
+     "table": 0.0029
+    }
+   },
+   "old_scans": {
+    "score": 0.1806,
+    "ci95": [
+     0.1483,
+     0.2148
+    ],
+    "tests": 526,
+    "pages": 98,
+    "baseline": 0.9898,
+    "by_type": {
+     "absent": 0.8143,
+     "baseline": 0.9898,
+     "order": 0.0621,
+     "present": 0.0968
+    }
+   },
+   "long_tiny_text": {
+    "score": 0.6063,
+    "ci95": [
+     0.5588,
+     0.6516
+    ],
+    "tests": 442,
+    "pages": 62,
+    "baseline": 1.0,
+    "by_type": {
+     "baseline": 1.0,
+     "present": 0.6063
+    }
+   },
+   "_macro_shared": {
+    "categories": [
+     "multi_column",
+     "tables",
+     "long_tiny_text"
+    ],
+    "score": 0.3746
+   }
+  },
+  "acrobat26": {
+   "multi_column": {
+    "score": 0.4943,
+    "ci95": [
+     0.4615,
+     0.5283
+    ],
+    "tests": 884,
+    "pages": 231,
+    "baseline": 1.0,
+    "by_type": {
+     "baseline": 1.0,
+     "order": 0.4943
+    }
+   },
+   "tables": {
+    "score": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "tests": 1020,
+    "pages": 188,
+    "baseline": 1.0,
+    "by_type": {
+     "baseline": 1.0,
+     "table": 0.0
+    }
+   },
+   "long_tiny_text": {
+    "score": 0.4932,
+    "ci95": [
+     0.4502,
+     0.5362
+    ],
+    "tests": 442,
+    "pages": 62,
+    "baseline": 1.0,
+    "by_type": {
+     "baseline": 1.0,
+     "present": 0.4932
+    }
+   },
+   "_macro_shared": {
+    "categories": [
+     "multi_column",
+     "tables",
+     "long_tiny_text"
+    ],
+    "score": 0.3292
+   }
+  }
+ },
+ "diagnostics": {
+  "fast": {
+   "multi_column_causes": {
+    "tests": 884,
+    "pass": 0.5147,
+    "wrong order": 0.0079,
+    "split by layout": 0.0713,
+    "hyphenation": 0.1256,
+    "misread": 0.2805
+   },
+   "ascii_only": {
+    "multi_column": {
+     "tests": 671,
+     "score": 0.611
+    },
+    "tables": {
+     "tests": 943,
+     "score": 0.0032
+    },
+    "long_tiny_text": {
+     "tests": 429,
+     "score": 0.6131
+    },
+    "old_scans": {
+     "tests": 526,
+     "score": 0.1806
+    }
+   },
+   "pages_vs_acrobat": {
+    "multi_column": {
+     "won": 38,
+     "lost": 28,
+     "tied": 165
+    },
+    "tables": {
+     "won": 2,
+     "lost": 0,
+     "tied": 186
+    },
+    "long_tiny_text": {
+     "won": 28,
+     "lost": 11,
+     "tied": 23
+    }
+   },
+   "dehyphenated": {
+    "multi_column": 0.6391,
+    "long_tiny_text": 0.6425,
+    "old_scans": 0.1901
+   },
+   "tables_pages_with_a_table": 0.0106
+  },
+  "acrobat26": {
+   "multi_column_causes": {
+    "tests": 884,
+    "pass": 0.4943,
+    "wrong order": 0.0102,
+    "split by layout": 0.0667,
+    "hyphenation": 0.1176,
+    "misread": 0.3111
+   },
+   "ascii_only": {
+    "multi_column": {
+     "tests": 671,
+     "score": 0.6036
+    },
+    "tables": {
+     "tests": 943,
+     "score": 0.0
+    },
+    "long_tiny_text": {
+     "tests": 429,
+     "score": 0.5058
+    }
+   },
+   "dehyphenated": {
+    "multi_column": 0.6097,
+    "long_tiny_text": 0.5023
+   },
+   "tables_pages_with_a_table": 0.0
+  }
+ },
+ "speed": {
+  "acrobat26": {
+   "tables": {
+    "pages": 188,
+    "seconds": 361,
+    "s_per_page": 1.92
+   },
+   "multi_column": {
+    "pages": 231,
+    "seconds": 299,
+    "s_per_page": 1.29
+   },
+   "long_tiny_text": {
+    "pages": 62,
+    "seconds": 161,
+    "s_per_page": 2.6
+   }
+  },
+  "fast": {
+   "multi_column": {
+    "side_by_side_median_s": 4.16,
+    "errors": 0
+   },
+   "tables": {
+    "side_by_side_median_s": 2.57,
+    "errors": 0
+   },
+   "long_tiny_text": {
+    "side_by_side_median_s": 6.98,
+    "errors": 0
+   },
+   "old_scans": {
+    "side_by_side_median_s": 2.33,
+    "errors": 0
+   }
+  },
+  "accurate": {
+   "multi_column": {
+    "side_by_side_median_s": 11.88,
+    "errors": 0
+   },
+   "tables": {
+    "side_by_side_median_s": 7.47,
+    "errors": 0
+   }
+  }
+ }
+}
