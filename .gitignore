@@ -15,3 +15,6 @@ env/
 *.swp
 .idea/
 .vscode/
+
+# olmOCR-Bench downloads and image-only pages (benchmarks/olmocr_bench/prepare.py)
+benchmarks/olmocr_bench/data/
