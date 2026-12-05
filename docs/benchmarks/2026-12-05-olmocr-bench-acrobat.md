@@ -7,7 +7,16 @@ mundane problem. The benchmark is **olmOCR-Bench** (Allen Institute for AI,
 the same pixels. No production code changed. No paid APIs were used.
 
 **Verdict.**
-[VERDICT]
+On the same 300 dpi black-and-white scans, wiseau does better than the
+searchable PDF that Acrobat's Recognize Text makes on **tables** (Accurate
+passes 40.5% of the cell checks; Acrobat's text layer has no tables and
+passes none) and on **dense small print** (both wiseau engines 60.6%,
+Acrobat 49.3%, intervals apart). It is **level on multi-column** pages
+(Fast 51.5%, Accurate 50.4%, Acrobat 49.4%, intervals overlapping). Acrobat
+is faster, turns sideways pages upright, and wins on narrow newspaper
+columns, where wiseau reads straight across the gap. GPU vision-language
+models on the public leaderboard score well above both, at the price of a
+GPU or a per-page fee.
 
 ![Scores by category](img/2026-12-05-olmocr-bench-scores.png)
 
@@ -57,7 +66,9 @@ the API does:
   column reading order, Table Transformer tables (ADR-046) and PP-DocLayoutV3
   layout regions (ADR-048), structure recovery on.
 
-Both are deterministic. [DETERMINISM]
+Both are deterministic. `timing.py` ran a seeded sample of 10 pages per category again
+for each engine, one page at a time: every page's Markdown was byte-identical
+to the main run's, 80 of 80.
 
 **Scoring.** `score.py` runs `olmocr.bench` (pip `olmocr==0.4.27`), so a pass
 means what it means on the public leaderboard. The 95% intervals are the
@@ -67,20 +78,35 @@ scorer's own bootstrap (1,000 resamples).
 
 | Category | Adobe Acrobat 26 | wiseau Fast | wiseau Accurate |
 |---|---|---|---|
-[RESULTS_TABLE]
+| Multi-column (884 checks) | 49.4 [46.2, 52.6] | 51.5 [48.0, 54.6] | 50.4 [47.2, 53.8] |
+| Tables (1,020) | 0.0 | 0.3 [0.0, 0.7] | **40.5** [37.5, 43.5] |
+| Dense small print (442) | 49.3 [44.6, 54.1] | **60.6** [56.1, 64.9] | **60.6** [55.9, 65.4] |
+| Old letters (526) | not run | 18.1 [14.8, 21.7] | 18.1 [14.8, 21.7] |
+| Mean of the three shared categories | 32.9 | 37.5 | 50.5 |
+
+Percent of checks passed, with the 95% interval; bold marks a lead outside
+the intervals. The mean weights the three categories Acrobat ran equally,
+so tables count for a third of it.
 
 - **Tables.** A text layer has no tables, so Acrobat scores zero by
   construction: the words are there, but not which cell they belong to.
   Fast does not rebuild tables either (a table appears on 1% of its pages).
-  [ACC_TABLES_LINE]
+  Accurate passes 40.5%: the Table Transformer model finds the grid and
+  wiseau writes a Markdown table, which appears on 121 of the 188 pages. It
+  passes every check on 30 pages and none on 77, and does better than
+  Acrobat on 111 pages. It never does worse, because Acrobat passes nothing.
 - **Dense small print.** Fast passes 11 points more than Acrobat, outside
   both intervals. Fast does better on 28 of 62 pages, Acrobat on 11, and 23
-  tie. [ACC_LTT_LINE]
-- **Multi-column.** Level. The 2-point gap is inside the intervals, and page
-  by page Fast does better on 38 pages, Acrobat on 28, and 165 tie.
-- **Old letters.** Fast passes 18%. Acrobat was not run on them. The checks
-  here are mostly exact sentences from typed and handwritten letters, which
-  Tesseract does not read.
+  tie. Accurate scores the same 60.6%: its Markdown differs in headings and
+  structure, but it passes the same checks on all but 2 of the 442, one
+  each way, and wins and loses the same number of pages against Acrobat.
+- **Multi-column.** Level. The 1- and 2-point gaps are inside the
+  intervals. Page by page, Fast does better than Acrobat on 38 pages and
+  worse on 28 (165 tie); Accurate does better on 39 and worse on 34 (158
+  tie).
+- **Old letters.** Both wiseau engines pass 18%. Acrobat was not run on
+  them. The checks here are mostly exact sentences from typed and
+  handwritten letters, and Tesseract does not read handwriting.
 
 ## What the scores hide
 
@@ -95,7 +121,12 @@ both sentences were found in the wrong order.
 
 | Candidate | Passed | Misread | Hyphenation | Split by layout | Wrong order |
 |---|---|---|---|---|---|
-[CAUSES_TABLE]
+| Adobe Acrobat 26 | 49.4 | 31.1 | 11.8 | 6.7 | 1.0 |
+| wiseau Fast | 51.5 | 28.1 | 12.6 | 7.1 | 0.8 |
+| wiseau Accurate | 50.4 | 28.3 | 12.8 | 7.6 | 0.9 |
+
+Percent of the 884 multi-column checks; each row adds up to 100, give or
+take rounding.
 
 Reading order alone fails about 1% of checks for every candidate. Most
 failures are words not read exactly, and an eighth of the checks fail only
@@ -108,13 +139,15 @@ plain-ASCII checks:
 
 | Category (ASCII checks only) | Acrobat 26 | Fast | Accurate |
 |---|---|---|---|
-[ASCII_TABLE]
+| Multi-column (671 checks) | 60.4 | 61.1 | 59.6 |
+| Tables (943) | 0.0 | 0.3 | **43.6** |
+| Dense small print (429) | 50.6 | **61.3** | **61.3** |
 
-On the accented checks, Acrobat passes 15% and Fast 21%.
+On the 213 accented checks, Acrobat passes 15%, Fast 21% and Accurate 22%.
 
 **Hyphenation.** With line-end hyphenation rejoined, Fast's multi-column
 score would be 63.9% (from 51.5%) and Acrobat's 61.0% (from 49.4%).
-[ACC_DEHYPH]
+Accurate's would be 63.0% (from 50.4%).
 
 ## Examples
 
@@ -125,10 +158,11 @@ TAM 107, 11.6, 9.0, 6.3`, one per line: which variety had 9.0% is lost.
 Accurate writes a Markdown table with every variety beside its share
 (`| Ike | 9.0 | AgriPro Coronado | 1.4 | AgriPro Coronado | 2.6 |`). It is
 not perfect: it reads District 10's 7.5 as 75 and splits two district
-headings across cells. [ACC_WHEAT]
+headings across cells. On this page Accurate passes 13 of the 14 cell
+checks; Acrobat and Fast pass none.
 
 **Small print: fewer misread letters.** On an encyclopedia page
-(`long_tiny_text/15d_pg1`), Acrobat passes none of 7 checks and Fast all 7.
+(`long_tiny_text/15d_pg1`), Acrobat passes none of 7 checks, and Fast and Accurate all 7.
 Acrobat's first line reads `1oes. 1seue fties. houseflies. and ocher
 nuisaac:e insects.` where Fast reads `toes, tsetse flies, houseflies, and
 other nuisance insects,`. Fast is not perfect on the page either ("Larval
@@ -137,21 +171,40 @@ feateres").
 **Columns: level overall, different by layout.** On a US patent page
 (`multi_column/07c14b47…_page_9`), Acrobat's text switches between the two
 columns 13 times, a few lines at a time; Fast reads column 1, then column 2.
-Over the patent's three pages Fast passes 10 of 13 checks and Acrobat 1. A
+Over the patent's three pages Fast and Accurate each pass 10 of 13 checks
+and Acrobat 1. A
 French regional magazine (12 pages) goes the same way (Fast 15 of 49,
 Acrobat 4).
 
 **Where Acrobat wins: narrow newspaper columns.** On a newspaper letters page
 (`long_tiny_text/20_pg18`), Fast reads two narrow columns straight across,
 line by line (`Eurocrats has been My two least`), and passes none of 11
-checks; Acrobat passes 8. [ACC_NEWS]
+checks; Acrobat passes 8. Accurate, which uses the same Tesseract layout analysis for its text,
+stitches the same lines and passes 1.
 
 **Sideways pages.** Acrobat turned 3 of the 481 pages upright. wiseau does
 not detect page orientation, and reads such a page as noise.
 
 ## Speed
 
-[SPEED]
+Seconds per page (mean):
+
+| Category | Adobe Acrobat 26 | wiseau Fast | wiseau Accurate |
+|---|---|---|---|
+| Multi-column | **1.29** | 3.47 | 8.99 |
+| Tables | **1.92** | 3.19 | 7.65 |
+| Dense small print | **2.60** | 5.31 | 11.40 |
+| Old letters | not run | 1.68 | 4.27 |
+
+Acrobat's figures are the user's stopwatch time for each batch, divided by
+its pages, on an i7-1185G7 laptop (4 cores, 8 threads, 32 GB). wiseau's come
+from `timing.py`: 10 seeded pages per category, one page at a time, in a warm
+process, on a 4 vCPU cloud machine; peak memory was 0.55 GB for Fast and
+2.4 GB for Accurate. The machines differ, so the ratios are rough: Acrobat is
+about 2–3 times as fast as Fast and 4–7 times as fast as Accurate. That
+matches the 2026-11-12 comparison on the user's own scans (Acrobat 2.1–2.3 s
+a page, Fast 2.9–3.1, Accurate 7.8–8.5). The main runs, which ran the engines
+side by side, are slower and are not used here.
 
 ## Context: the public leaderboard
 
@@ -165,7 +218,16 @@ PDFs (rendered in colour at their own resolution, not our bilevel scans):
 | Old scans | 29.3 – 50.4 | 47.7 |
 | Long tiny text | 77.1 – 93.0 | 81.9 |
 
-[PUBLISHED]
+These numbers are not comparable with ours: the leaderboard systems read
+the original PDFs, in colour, and most multi-column and table pages are
+born-digital. For context only, Fast was also run on the published PDFs
+(`fast@published`: born-digital pages go through the text layer, scanned ones
+through OCR). It passes 62.3% on multi-column, 22.6% on tables, 21.7% on old
+scans and 50.4% on long tiny text. Two things hold that run back and were
+not investigated further: wiseau keeps a born-digital page's links as
+Markdown `[text](url)`, which breaks an exact-sentence check that runs
+through a link, and 15 pages (10 multi-column, 4 tables, 1 old letter) came
+back with no text and failed the baseline check.
 
 These systems are what "send the scan to an LLM" means in practice: they
 are vision-language models run on a GPU or bought as an API, their output
@@ -174,7 +236,26 @@ and costs nothing per page.
 
 ## What this means
 
-[MEANING]
+For the problem wiseau exists to solve, turning scanned government and
+journal PDFs into Markdown that a person or an LLM can use without a second
+conversion, the benchmark says this:
+
+- **If a document has tables, Acrobat's searchable PDF is the wrong
+  starting point.** The words survive but the table does not, and an LLM
+  asked to rebuild it from the text would be guessing which number belongs
+  to which row. wiseau Accurate keeps two in five cell relationships on a
+  hard public set, and 13 of 14 on the wheat table.
+- **On dense print, wiseau reads more words exactly**, by 11 points.
+- **On columns, neither tool is reliably better; the layout decides.** Both
+  lose most checks to misread and hyphenated words rather than to order.
+  That gives wiseau two cheap next steps: rejoin words hyphenated at a line
+  end in the normaliser, and choose the OCR language per page.
+- **Narrow newspaper columns and sideways pages are wiseau's clearest
+  losses**, and the next layout work: split columns at a printed rule, and
+  detect page orientation.
+- **GPU vision-language models still score higher.** wiseau's case is not
+  that it beats them, but that it is free, local and gives the same output
+  every time.
 
 ## Not done
 

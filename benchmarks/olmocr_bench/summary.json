@@ -1,11 +1,131 @@
 {
  "scores": {
+  "accurate": {
+   "multi_column": {
+    "score": 0.5045,
+    "ci95": [
+     0.4717,
+     0.5385
+    ],
+    "tests": 884,
+    "pages": 231,
+    "baseline": 1.0,
+    "by_type": {
+     "baseline": 1.0,
+     "order": 0.5045
+    }
+   },
+   "tables": {
+    "score": 0.4049,
+    "ci95": [
+     0.3755,
+     0.4353
+    ],
+    "tests": 1020,
+    "pages": 188,
+    "baseline": 1.0,
+    "by_type": {
+     "baseline": 1.0,
+     "table": 0.4049
+    }
+   },
+   "old_scans": {
+    "score": 0.1806,
+    "ci95": [
+     0.1483,
+     0.2167
+    ],
+    "tests": 526,
+    "pages": 98,
+    "baseline": 1.0,
+    "by_type": {
+     "absent": 0.8,
+     "baseline": 1.0,
+     "order": 0.0621,
+     "present": 0.1004
+    }
+   },
+   "long_tiny_text": {
+    "score": 0.6063,
+    "ci95": [
+     0.5588,
+     0.6538
+    ],
+    "tests": 442,
+    "pages": 62,
+    "baseline": 1.0,
+    "by_type": {
+     "baseline": 1.0,
+     "present": 0.6063
+    }
+   },
+   "_macro_shared": {
+    "categories": [
+     "multi_column",
+     "tables",
+     "long_tiny_text"
+    ],
+    "score": 0.5052
+   }
+  },
+  "acrobat26": {
+   "multi_column": {
+    "score": 0.4943,
+    "ci95": [
+     0.4615,
+     0.526
+    ],
+    "tests": 884,
+    "pages": 231,
+    "baseline": 1.0,
+    "by_type": {
+     "baseline": 1.0,
+     "order": 0.4943
+    }
+   },
+   "tables": {
+    "score": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "tests": 1020,
+    "pages": 188,
+    "baseline": 1.0,
+    "by_type": {
+     "baseline": 1.0,
+     "table": 0.0
+    }
+   },
+   "long_tiny_text": {
+    "score": 0.4932,
+    "ci95": [
+     0.4456,
+     0.5407
+    ],
+    "tests": 442,
+    "pages": 62,
+    "baseline": 1.0,
+    "by_type": {
+     "baseline": 1.0,
+     "present": 0.4932
+    }
+   },
+   "_macro_shared": {
+    "categories": [
+     "multi_column",
+     "tables",
+     "long_tiny_text"
+    ],
+    "score": 0.3292
+   }
+  },
   "fast": {
    "multi_column": {
     "score": 0.5147,
     "ci95": [
-     0.4808,
-     0.5452
+     0.4796,
+     0.5464
     ],
     "tests": 884,
     "pages": 231,
@@ -33,7 +153,7 @@
     "score": 0.1806,
     "ci95": [
      0.1483,
-     0.2148
+     0.2167
     ],
     "tests": 526,
     "pages": 98,
@@ -48,8 +168,8 @@
    "long_tiny_text": {
     "score": 0.6063,
     "ci95": [
-     0.5588,
-     0.6516
+     0.5611,
+     0.6493
     ],
     "tests": 442,
     "pages": 62,
@@ -68,47 +188,63 @@
     "score": 0.3746
    }
   },
-  "acrobat26": {
+  "fast@published": {
    "multi_column": {
-    "score": 0.4943,
+    "score": 0.6233,
     "ci95": [
-     0.4615,
-     0.5283
+     0.5894,
+     0.6538
     ],
     "tests": 884,
     "pages": 231,
-    "baseline": 1.0,
+    "baseline": 0.9567,
     "by_type": {
-     "baseline": 1.0,
-     "order": 0.4943
+     "baseline": 0.9567,
+     "order": 0.6233
     }
    },
    "tables": {
-    "score": 0.0,
+    "score": 0.2255,
     "ci95": [
-     0.0,
-     0.0
+     0.2,
+     0.2539
     ],
     "tests": 1020,
     "pages": 188,
-    "baseline": 1.0,
+    "baseline": 0.9787,
     "by_type": {
-     "baseline": 1.0,
-     "table": 0.0
+     "baseline": 0.9787,
+     "table": 0.2255
+    }
+   },
+   "old_scans": {
+    "score": 0.2167,
+    "ci95": [
+     0.1844,
+     0.249
+    ],
+    "tests": 526,
+    "pages": 98,
+    "baseline": 0.9898,
+    "by_type": {
+     "absent": 0.7857,
+     "baseline": 0.9898,
+     "order": 0.1186,
+     "present": 0.1362
     }
    },
    "long_tiny_text": {
-    "score": 0.4932,
+    "score": 0.5045,
     "ci95": [
-     0.4502,
-     0.5362
+     0.4592,
+     0.5498
     ],
     "tests": 442,
     "pages": 62,
     "baseline": 1.0,
     "by_type": {
      "baseline": 1.0,
-     "present": 0.4932
+     "present": 0.5045
     }
    },
    "_macro_shared": {
@@ -117,11 +253,91 @@
      "tables",
      "long_tiny_text"
     ],
-    "score": 0.3292
+    "score": 0.4511
    }
   }
  },
  "diagnostics": {
+  "accurate": {
+   "multi_column_causes": {
+    "tests": 884,
+    "pass": 0.5045,
+    "wrong order": 0.009,
+    "split by layout": 0.0758,
+    "hyphenation": 0.1278,
+    "misread": 0.2828
+   },
+   "ascii_only": {
+    "multi_column": {
+     "tests": 671,
+     "score": 0.5961
+    },
+    "tables": {
+     "tests": 943,
+     "score": 0.4358
+    },
+    "long_tiny_text": {
+     "tests": 429,
+     "score": 0.6131
+    },
+    "old_scans": {
+     "tests": 526,
+     "score": 0.1806
+    }
+   },
+   "pages_vs_acrobat": {
+    "multi_column": {
+     "won": 39,
+     "lost": 34,
+     "tied": 158
+    },
+    "tables": {
+     "won": 111,
+     "lost": 0,
+     "tied": 77
+    },
+    "long_tiny_text": {
+     "won": 28,
+     "lost": 11,
+     "tied": 23
+    }
+   },
+   "dehyphenated": {
+    "multi_column": 0.6301,
+    "long_tiny_text": 0.6425,
+    "old_scans": 0.1901
+   },
+   "tables_pages_with_a_table": 0.6436
+  },
+  "acrobat26": {
+   "multi_column_causes": {
+    "tests": 884,
+    "pass": 0.4943,
+    "wrong order": 0.0102,
+    "split by layout": 0.0667,
+    "hyphenation": 0.1176,
+    "misread": 0.3111
+   },
+   "ascii_only": {
+    "multi_column": {
+     "tests": 671,
+     "score": 0.6036
+    },
+    "tables": {
+     "tests": 943,
+     "score": 0.0
+    },
+    "long_tiny_text": {
+     "tests": 429,
+     "score": 0.5058
+    }
+   },
+   "dehyphenated": {
+    "multi_column": 0.6097,
+    "long_tiny_text": 0.5023
+   },
+   "tables_pages_with_a_table": 0.0
+  },
   "fast": {
    "multi_column_causes": {
     "tests": 884,
@@ -173,34 +389,56 @@
    },
    "tables_pages_with_a_table": 0.0106
   },
-  "acrobat26": {
+  "fast@published": {
    "multi_column_causes": {
     "tests": 884,
-    "pass": 0.4943,
-    "wrong order": 0.0102,
-    "split by layout": 0.0667,
-    "hyphenation": 0.1176,
-    "misread": 0.3111
+    "pass": 0.6233,
+    "wrong order": 0.0181,
+    "split by layout": 0.0792,
+    "hyphenation": 0.0226,
+    "misread": 0.2568
    },
    "ascii_only": {
     "multi_column": {
      "tests": 671,
-     "score": 0.6036
+     "score": 0.687
     },
     "tables": {
      "tests": 943,
-     "score": 0.0
+     "score": 0.2322
     },
     "long_tiny_text": {
      "tests": 429,
-     "score": 0.5058
+     "score": 0.5082
+    },
+    "old_scans": {
+     "tests": 526,
+     "score": 0.2167
+    }
+   },
+   "pages_vs_acrobat": {
+    "multi_column": {
+     "won": 96,
+     "lost": 42,
+     "tied": 93
+    },
+    "tables": {
+     "won": 58,
+     "lost": 0,
+     "tied": 130
+    },
+    "long_tiny_text": {
+     "won": 30,
+     "lost": 17,
+     "tied": 15
     }
    },
    "dehyphenated": {
-    "multi_column": 0.6097,
-    "long_tiny_text": 0.5023
+    "multi_column": 0.6459,
+    "long_tiny_text": 0.5475,
+    "old_scans": 0.2243
    },
-   "tables_pages_with_a_table": 0.0
+   "tables_pages_with_a_table": 0.3936
   }
  },
  "speed": {
@@ -221,32 +459,88 @@
     "s_per_page": 2.6
    }
   },
-  "fast": {
-   "multi_column": {
-    "side_by_side_median_s": 4.16,
-    "errors": 0
-   },
-   "tables": {
-    "side_by_side_median_s": 2.57,
-    "errors": 0
-   },
+  "accurate": {
    "long_tiny_text": {
-    "side_by_side_median_s": 6.98,
+    "byte_identical_to_main_run": "10/10",
+    "mean_cpu_s": 16.89,
+    "mean_s": 11.4,
+    "median_s": 12.62,
+    "pages": 10,
+    "side_by_side_median_s": 17.0,
+    "errors": 0
+   },
+   "multi_column": {
+    "byte_identical_to_main_run": "10/10",
+    "mean_cpu_s": 13.03,
+    "mean_s": 8.99,
+    "median_s": 8.75,
+    "pages": 10,
+    "side_by_side_median_s": 11.81,
     "errors": 0
    },
    "old_scans": {
-    "side_by_side_median_s": 2.33,
-    "errors": 0
-   }
-  },
-  "accurate": {
-   "multi_column": {
-    "side_by_side_median_s": 11.88,
+    "byte_identical_to_main_run": "10/10",
+    "mean_cpu_s": 6.32,
+    "mean_s": 4.27,
+    "median_s": 3.91,
+    "pages": 10,
+    "side_by_side_median_s": 5.55,
     "errors": 0
    },
    "tables": {
-    "side_by_side_median_s": 7.47,
+    "byte_identical_to_main_run": "10/10",
+    "mean_cpu_s": 11.57,
+    "mean_s": 7.65,
+    "median_s": 6.85,
+    "pages": 10,
+    "side_by_side_median_s": 7.96,
     "errors": 0
+   },
+   "_run": {
+    "cpus": 4,
+    "peak_rss_mb": 2402
+   }
+  },
+  "fast": {
+   "long_tiny_text": {
+    "byte_identical_to_main_run": "10/10",
+    "mean_cpu_s": 7.82,
+    "mean_s": 5.31,
+    "median_s": 5.26,
+    "pages": 10,
+    "side_by_side_median_s": 6.98,
+    "errors": 0
+   },
+   "multi_column": {
+    "byte_identical_to_main_run": "10/10",
+    "mean_cpu_s": 5.91,
+    "mean_s": 3.47,
+    "median_s": 3.64,
+    "pages": 10,
+    "side_by_side_median_s": 4.16,
+    "errors": 0
+   },
+   "old_scans": {
+    "byte_identical_to_main_run": "10/10",
+    "mean_cpu_s": 2.42,
+    "mean_s": 1.68,
+    "median_s": 1.53,
+    "pages": 10,
+    "side_by_side_median_s": 2.33,
+    "errors": 0
+   },
+   "tables": {
+    "byte_identical_to_main_run": "10/10",
+    "mean_cpu_s": 5.27,
+    "mean_s": 3.19,
+    "median_s": 2.74,
+    "pages": 10,
+    "side_by_side_median_s": 2.57,
+    "errors": 0
+   },
+   "_run": {
+    "cpus": 4,
+    "peak_rss_mb": 552
    }
   }
  }

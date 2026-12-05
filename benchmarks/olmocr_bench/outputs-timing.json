@@ -1,0 +1,70 @@
+{
+ "accurate": {
+  "_run": {
+   "cpus": 4,
+   "peak_rss_mb": 2402
+  },
+  "long_tiny_text": {
+   "byte_identical_to_main_run": "10/10",
+   "mean_cpu_s": 16.89,
+   "mean_s": 11.4,
+   "median_s": 12.62,
+   "pages": 10
+  },
+  "multi_column": {
+   "byte_identical_to_main_run": "10/10",
+   "mean_cpu_s": 13.03,
+   "mean_s": 8.99,
+   "median_s": 8.75,
+   "pages": 10
+  },
+  "old_scans": {
+   "byte_identical_to_main_run": "10/10",
+   "mean_cpu_s": 6.32,
+   "mean_s": 4.27,
+   "median_s": 3.91,
+   "pages": 10
+  },
+  "tables": {
+   "byte_identical_to_main_run": "10/10",
+   "mean_cpu_s": 11.57,
+   "mean_s": 7.65,
+   "median_s": 6.85,
+   "pages": 10
+  }
+ },
+ "fast": {
+  "_run": {
+   "cpus": 4,
+   "peak_rss_mb": 552
+  },
+  "long_tiny_text": {
+   "byte_identical_to_main_run": "10/10",
+   "mean_cpu_s": 7.82,
+   "mean_s": 5.31,
+   "median_s": 5.26,
+   "pages": 10
+  },
+  "multi_column": {
+   "byte_identical_to_main_run": "10/10",
+   "mean_cpu_s": 5.91,
+   "mean_s": 3.47,
+   "median_s": 3.64,
+   "pages": 10
+  },
+  "old_scans": {
+   "byte_identical_to_main_run": "10/10",
+   "mean_cpu_s": 2.42,
+   "mean_s": 1.68,
+   "median_s": 1.53,
+   "pages": 10
+  },
+  "tables": {
+   "byte_identical_to_main_run": "10/10",
+   "mean_cpu_s": 5.27,
+   "mean_s": 3.19,
+   "median_s": 2.74,
+   "pages": 10
+  }
+ }
+}

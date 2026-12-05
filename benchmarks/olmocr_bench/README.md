@@ -41,7 +41,7 @@ Download the benchmark and make the scans:
 backend/.venv/bin/python benchmarks/olmocr_bench/prepare.py
 ```
 
-Run wiseau (each run takes a few hours on 4 vCPU; it resumes where it stopped):
+Run wiseau (on 4 vCPU, Fast takes about 35 minutes and Accurate about 80, one at a time; a run resumes where it stopped):
 
 ```bash
 backend/.venv/bin/python benchmarks/olmocr_bench/run_wiseau.py fast
