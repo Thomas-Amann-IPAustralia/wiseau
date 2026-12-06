@@ -12,11 +12,18 @@ The scorer needs its own environment (it pins packages the backend does not):
   python -m venv /tmp/benchvenv && /tmp/benchvenv/bin/pip install --no-deps olmocr==0.4.27 \
       && /tmp/benchvenv/bin/pip install beautifulsoup4 fuzzysearch pypdf rapidfuzz tqdm numpy
   /tmp/benchvenv/bin/python benchmarks/olmocr_bench/score.py [CANDIDATE ...]   # default: all
+  /tmp/benchvenv/bin/python benchmarks/olmocr_bench/score.py --subset marker     # sampled pages only
 
 Writes results.json (score, 95% bootstrap interval and per-type scores per
 candidate and category, plus the macro mean over the categories every candidate
 has) and tests.jsonl (every test with each candidate's pass/fail and the
 scorer's explanation), from which the examples in the write-up are drawn.
+
+With --subset CAND, only the pages CAND has an output for are scored, for every
+candidate that has those pages: a contender run on a seeded sample
+(run_contender.py --sample) is compared with the others on the same pages. That
+writes results-subset-CAND.json and tests-subset-CAND.jsonl instead, so the
+full-benchmark results are left as they are.
 """
 from __future__ import annotations
 
@@ -43,12 +50,22 @@ CATEGORIES = {
 
 def main() -> None:
     random.seed(0)   # the bootstrap's resampling
-    candidates = sys.argv[1:] or sorted(p.name for p in OUT.iterdir() if p.is_dir())
+    args = sys.argv[1:]
+    subset = None
+    if args[:1] == ["--subset"]:
+        subset, args = args[1], args[2:]
+    candidates = args or sorted(p.name for p in OUT.iterdir() if p.is_dir())
     results: dict[str, dict] = {}
     rows: dict[str, dict] = {}
     for cat, jsonl in CATEGORIES.items():
         tests = load_tests(str(BENCH / jsonl))
         pdfs = sorted({t.pdf for t in tests})
+        if subset:
+            have = {p.name for p in (OUT / subset / cat).glob("*_pg1_repeat1.md")}
+            pdfs = [p for p in pdfs if f"{Path(p).stem}_pg1_repeat1.md" in have]
+            if not pdfs:
+                continue
+            tests = [t for t in tests if t.pdf in set(pdfs)]
         tests += [BaselineTest(id=f"{pdf}_baseline", pdf=pdf, page=1, type="baseline")
                   for pdf in pdfs if not any(t.type == "baseline" and t.pdf == pdf for t in tests)]
         for cand in candidates:
@@ -91,8 +108,9 @@ def main() -> None:
     for cand, cats in results.items():
         cats["_macro_shared"] = {"categories": shared,
                                  "score": round(sum(cats[c]["score"] for c in shared) / len(shared), 4)}
-    (HERE / "results.json").write_text(json.dumps(results, indent=1) + "\n")
-    with open(HERE / "tests.jsonl", "w", encoding="utf-8") as f:
+    tag = f"-subset-{subset}" if subset else ""
+    (HERE / f"results{tag}.json").write_text(json.dumps(results, indent=1) + "\n")
+    with open(HERE / f"tests{tag}.jsonl", "w", encoding="utf-8") as f:
         for row in rows.values():
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
     print("shared categories:", shared)
