@@ -6,7 +6,8 @@ own runners in `olmocr/bench/runners/` configure them, so a score here is
 comparable with the public leaderboard's except for the input:
 
   marker     marker-pdf 1.10.1 (Datalab): Surya OCR, layout and table models,
-             force_ocr on, use_llm OFF (as run_marker.py: "plain marker")
+             force_ocr on, use_llm OFF (as run_marker.py: "plain marker"), with
+             Marker's own CPU batch sizes instead of run_marker.py's GPU ones
   paddlevl   PaddleOCR-VL 1.8 (PaddlePaddle; PaddleOCR 3.8's default pipeline):
              PP-DocLayoutV4 layout detection, then a 0.9B vision-language model
              reads each region (as run_paddlevl.py), on the CPU (device="cpu")
@@ -60,16 +61,15 @@ def load_marker():
     from marker.models import create_model_dict
     from marker.output import text_from_rendered
 
-    config = {   # olmocr/bench/runners/run_marker.py, unchanged
+    # olmocr/bench/runners/run_marker.py's settings, except its batch sizes
+    # (recognition 256, layout 48, ...): those are sized for a GPU, and on this
+    # 15 GB CPU machine they took the process past 13.9 GB and it was killed.
+    # Batch size sets throughput and memory, not what is read, so Marker's own
+    # CPU defaults are used.
+    config = {
         "force_ocr": True,
         "use_llm": False,
         "disable_tqdm": True,
-        "recognition_batch_size": 256,
-        "layout_batch_size": 48,
-        "detection_batch_size": 48,
-        "equation_batch_size": 64,
-        "table_rec_batch_size": 48,
-        "ocr_error_batch_size": 64,
     }
     converter = PdfConverter(artifact_dict=create_model_dict(),
                              config=ConfigParser(config).generate_config_dict())
