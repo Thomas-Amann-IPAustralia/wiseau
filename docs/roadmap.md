@@ -700,6 +700,30 @@ continuation, figure assets, footnotes, cross-page tables, region routing).
 
 ---
 
+## Phase 15 — A public benchmark and the leaderboard contenders (2026-12)
+
+- [x] **olmOCR-Bench against Adobe Acrobat 26** (2026-12-05). Four categories,
+  579 pages as 300 dpi black-and-white scans, AllenAI's own scorer. Write-up:
+  `docs/benchmarks/2026-12-05-olmocr-bench-acrobat.md`.
+- [x] **Rejoin words broken by a hyphen at a line end (ADR-060, API 0.19.0).**
+  The cheapest gap the benchmark showed: an eighth of the multi-column checks
+  failed on a line-end hyphen alone. In the normalizer, so every path gets it;
+  Tesseract's English word list keeps real compounds' hyphens.
+- [~] **Marker 1.10.1 and PaddleOCR-VL on the same scans.** On 4 vCPU neither is
+  usable (Marker 24 minutes and 11 GB for one page; PaddleOCR-VL over 16 minutes
+  for one). `benchmarks/olmocr_bench/kaggle/push_contenders.sh` runs both, and
+  PaddleOCR-VL v1 (the leaderboard's release), on a free Kaggle T4; the user runs
+  it from their own computer (Path A), then the outputs are scored here.
+- [ ] **Adopt or improve**, once they are scored: a contender as an opt-in engine
+  behind HTTP with automatic fallback (as docling, ADR-014; Marker's code is GPL-3.0
+  and its weights need a commercial licence above US$2M in revenue or funding;
+  PaddleOCR-VL is Apache-2.0), or the next
+  wiseau gaps: OCR language chosen per page (a quarter of the multi-column checks
+  are not English), narrow newspaper columns split at a printed rule, and page
+  orientation.
+
+---
+
 ## Cross-cutting backlog (not phase-bound)
 
 - [ ] **Job IDs for conversions longer than one request (follow-up to ADR-058).**

@@ -469,8 +469,29 @@ unreadable characters to the output (ADR-024).
 Given identical input it returns identical output: **base64 data-URI payloads
 elided** (see below), NFC Unicode normalization, CRLF/CR → LF,
 no-break space → space, zero-width space and BOM removed, trailing
-whitespace stripped, runs of ≥3 blank lines collapsed to one blank line, exactly
-one trailing newline.
+whitespace stripped, runs of ≥3 blank lines collapsed to one blank line,
+**words broken by a hyphen at a line end rejoined** (below), exactly one trailing
+newline. A second pass changes nothing.
+
+**Line-end hyphens are rejoined (ADR-060, API 0.19.0).** A word a line end broke
+(`con-` / `versations`) is written whole (`conversations`). A compound that falls
+at a line end keeps its hyphen (`long-` / `term` → `long-term`). The decision, in
+`parsers/hyphenation.py`, takes the first of these that decides:
+1. a soft hyphen (U+00AD) is always joined solid;
+2. the document itself, if only one of the two forms appears elsewhere in it;
+3. the word list inside Tesseract's English model (`WISEAU_WORDLIST`);
+4. two listed words of four or more letters, the second not a suffix, stay
+   hyphenated;
+5. otherwise the word is joined solid.
+
+A kept compound keeps the hyphen character printed (`-` or `‐`). Only the plain
+shape is joined: letters and a hyphen ending a line, the next line starting
+(after indentation) with a lower-case letter. A capital, digit, list marker,
+quote mark, heading, table row or blank line leaves the text as printed, as does
+anything in a fenced code block. The joined word moves up to the first line with
+any punctuation stuck to it; the rest of the second line keeps its own line and
+indentation. A hyphen inside a line is printed punctuation and is never touched
+(ADR-039). Before 0.19.0 line-end hyphens were kept as printed.
 
 **Printed punctuation is kept (ADR-039, API 0.14.0).** Curly quotes (‘ ’ “ ”),
 en and em dashes (– —) and the ellipsis (…) pass through exactly as the source
@@ -519,6 +540,7 @@ All backend configuration is via environment variables (12-factor).
 | `WISEAU_LAYOUT_THREADS` | `WISEAU_TABLE_THREADS`, else `1` | CPU threads for the layout pass. torch's thread count is process-wide, so keep it equal to `WISEAU_TABLE_THREADS`. Fixed per deployment so the output is the same on every run. |
 | `WISEAU_OCR_OVERLAP` | `auto` | Run a scanned page's independent stages side by side (ADR-056): Tesseract psm 3 and both model passes' inference beside MuPDF's OCR. Page images are still rendered on the calling thread and results are combined in the same order, so the Markdown is byte-identical either way. `auto` overlaps when 2+ CPUs are available (affinity, capped by a cgroup v2 quota); `1` forces it, `0` runs the stages in sequence. 4 CPUs: 11.7 → 8.3 s a scanned page; 1 CPU: overlap would cost ~6%. |
 | `WISEAU_STRUCTURE` | unset in code; **`all` in the Docker image** (ADR-055) | Structure-recovery passes over the IR (§20, roadmap Tier 3): a comma list of `headings`, `furniture`, `continuation`, `captions`, `footnotes`, `tables`, or `all`. Pure IR passes: no model, no extra dependency, deterministic. Unset, the output is unchanged. |
+| `WISEAU_WORDLIST` | unset in code; **`/usr/local/share/wiseau/words-eng.txt` in the Docker image** (ADR-060) | Word list (one word a line) that decides whether a word broken at a line end is one word or a hyphenated compound. The image writes it at build time from Tesseract's English model. Unset, the list is extracted once per process from the machine's Tesseract English model with Tesseract's own tools (`combine_tessdata`, `dawg2wordlist`); empty, or with no Tesseract, only the document's own words decide. |
 | `WISEAU_FURNITURE` | `keep` | The deployment's default for a request that sends no `reader` field. `drop` is **reader mode**: page furniture the `furniture` pass detected is left out of the Markdown, and a continued table's repeated header row is written once. `keep` writes every word as read (faithful). |
 | `WISEAU_PDF_ENGINE` | `pymupdf` | **Default** document engine: `pymupdf` (the accurate, deterministic local parser — ADR-027), `fast` (the same parser with a lighter OCR stage for scans — ADR-059), `docling` (via docling-serve; experimental, ADR-059), or `glm-ocr` (via the GLM-OCR service, for scans — ADR-034). A request's `engine` field overrides it per conversion (ADR-025). |
 | `WISEAU_FAST_OCR_DPI` | `300` | *(ADR-059)* The fast engine's OCR resolution. 200 dpi saved 0.3 s a page for +40% word errors on the 72 scored scans, and 150 dpi saved 0.5 s for +78%, so 300 stays the default. Fixed per deployment, so the output is the same on every run. |
@@ -572,6 +594,9 @@ progress), `GET /usage`, and `streaming` on `/ping` (ADR-058). Additive.
 API **0.18.0** (2026-11-12): `engine="fast"` on every convert route and MCP tool
 (ADR-059), listed in `/ping`'s `engines` and `available_engines`; `fast` is also
 accepted as `WISEAU_PDF_ENGINE`. Additive.
+API **0.19.0** (2026-12-06): the normalizer rejoins words broken by a hyphen at a
+line end (ADR-060), on every path. No field changes, but the default Markdown
+changes for every consumer, as in 0.14.0.
 
 
 - The API `version` lives in `main.py` (`FastAPI(version=...)`) and is echoed by

@@ -21,6 +21,85 @@ one `Superseded`.
 
 ---
 
+## ADR-060 — Words broken by a hyphen at a line end are rejoined, in the normalizer
+**Date:** 2026-12-06 · **Status:** Accepted (the user chose "yes, by default"; API 0.19.0)
+**Context:**
+- On olmOCR-Bench (`docs/benchmarks/2026-12-05-olmocr-bench-acrobat.md`) an
+  eighth of the 884 multi-column checks failed only because a word was split
+  by a hyphen at a line end ("con-" / "versations"). wiseau, Acrobat's text
+  layer and ADR-051's continuation pass all kept such hyphens as printed.
+- Marker, one of the benchmark's GPU contenders, rejoins them: its first page
+  here wrote "human-human conversations" where wiseau wrote "con-\nversations".
+- A line-end hyphen is one of two things: a soft hyphen the typesetter added to
+  fit the line, or a real compound ("long-term") that happens to break there.
+  The page does not say which. The document's own words often do, and a word
+  list decides most of the rest.
+- Tesseract's English model, which every wiseau OCR path already installs,
+  contains a word list (`lstm-word-dawg`: 196,999 distinct words lower-cased,
+  11,858 of them hyphenated compounds). Tesseract's own tools (`combine_tessdata`,
+  `dawg2wordlist`, in the `tesseract-ocr` package) extract it in half a second.
+**Decision:**
+- `parsers/hyphenation.py`, called by `clean_markdown()` after trailing spaces
+  are stripped, so every path gets it. For `a-` ending a line and `b` starting
+  the next, the first rule that decides wins:
+  1. a soft hyphen (U+00AD) is joined solid;
+  2. the document: if only one of `ab` and `a-b` appears elsewhere in it;
+  3. the word list: `ab` listed and `a-b` not gives `ab`; `a-b` listed gives
+     `a-b`;
+  4. both halves listed words of 4+ letters, the second not a suffix
+     (`-ness`, `-tion`, ...), gives `a-b` ("feldspar-bearing");
+  5. otherwise `ab`.
+- Only the plain shape is joined: letters and a hyphen end the line, and the
+  next line starts, after indentation, with a lower-case letter. A capital
+  ("Anglo-" / "Saxon"), a digit, a list marker, a quote, a heading, a table row,
+  a blank line or a fenced code block leaves the text as printed. A kept
+  compound keeps the hyphen character printed (`-` or `‐`). A hyphen inside a
+  line is printed punctuation (ADR-039) and is never touched.
+- The joined word moves up to the first line, with any punctuation stuck to it;
+  the rest of the second line keeps its own line and indentation, so nothing
+  else moves.
+- The word list: `WISEAU_WORDLIST` names a file. The Docker image writes it at
+  build time, so no conversion runs Tesseract's tools. Unset, it is extracted
+  once per process from the machine's Tesseract English model. Empty, or with no
+  Tesseract installed, rules 3 and 4 are skipped, never an error. On this
+  benchmark the list adds 0.4 points; it matters for faithfulness, keeping
+  compounds such as "long-term" and "self-aware".
+- **On by default, on every path.** A reader mode option was considered
+  (ADR-050/055 keep faithful the default). It was not chosen: a line-end
+  hyphen is the page's line width, like the line break itself, and an LLM or a
+  search reads "con-\nversations" as two fragments.
+- API 0.18.0 → 0.19.0: no field changes, but the default Markdown changes for
+  every consumer, as with ADR-039's 0.14.0.
+**Consequences:**
+- olmOCR-Bench, the same scans (`renormalize.py`, scored with `score.py --tag
+  adr060`): wiseau Fast multi-column 51.5 → 64.5, dense small print 60.6 →
+  64.5, old scans 18.1 → 19.0, tables unchanged; Accurate 50.4 → 63.6,
+  60.6 → 64.5, 18.1 → 19.0, 40.5. Fast gains 137 checks and Accurate 138;
+  neither loses one. Acrobat's text layer, rewritten the same way, would gain
+  12 points on columns too (`dehyphenate_probe.py`): the rule is not tuned to
+  wiseau.
+- The normalizer is still deterministic and idempotent: a second pass changes
+  nothing. Its new cost is a set lookup per line-end hyphen, plus loading the
+  list once per process (0.1 s from the image's file; 0.5 s more to extract it
+  where no file is set).
+- ADR-051's note "hyphens stay in the text" now describes the IR only: the IR
+  keeps every element's text as the engine read it (ADR-043); the Markdown
+  rejoins.
+- What it gets wrong: a real compound that is in neither the document nor the
+  list, with a half under four letters ("timber-" / "tug" becomes "timbertug"),
+  and words the OCR misread (it joins what it is given). Non-English compounds
+  are judged only by the document and the two-words rule.
+- Gate (ADR-043): the 15 test PDFs converted whole (`whole_docs.py`) with the
+  code before and after. 310 words were rejoined, in 13 of the 15 documents (none
+  in the born-digital Vol 16 No 3 and Vol 20 No 4); 41 kept their hyphen. Nothing
+  else changed: each new document equals the new `clean_markdown()` of the old
+  one (`renormalize.py --check`), which is what licenses rescoring the
+  benchmark without re-running OCR. Audit of 40 random solid joins: all right
+  for the text as read (four join words the OCR had already misread). Of 40
+  kept hyphens: 37 right, one OCR fragment kept as read, two wrong ("will-appear";
+  "pere-mitted", an OCR misread of "per-mitted"). Time 1,672 s before, 1,657 s
+  after. 673 tests pass, 8 skipped (27 new in `tests/test_hyphenation.py`).
+
 ## ADR-059 — A fast engine (Tesseract psm 3 alone, a cheap guard, 300 dpi); the picker becomes Fast / Accurate / docling
 **Date:** 2026-11-12 · **Status:** Accepted (the user chose this; API 0.18.0)
 **Context:**

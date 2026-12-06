@@ -21,6 +21,18 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         tesseract-ocr-eng \
     && rm -rf /var/lib/apt/lists/*
 
+# The word list inside Tesseract's English model, which decides whether a word
+# broken at a line end is one word or a hyphenated compound (ADR-060). Written
+# once here, with Tesseract's own tools, so no conversion has to run them.
+RUN mkdir -p /usr/local/share/wiseau /tmp/eng \
+    && model="$(ls /usr/share/tesseract-ocr/*/tessdata/eng.traineddata | head -n 1)" \
+    && combine_tessdata -u "$model" /tmp/eng/eng. > /dev/null \
+    && dawg2wordlist /tmp/eng/eng.lstm-unicharset /tmp/eng/eng.lstm-word-dawg \
+        /usr/local/share/wiseau/words-eng.txt 2> /dev/null \
+    && rm -rf /tmp/eng \
+    && test "$(wc -l < /usr/local/share/wiseau/words-eng.txt)" -gt 100000
+ENV WISEAU_WORDLIST=/usr/local/share/wiseau/words-eng.txt
+
 WORKDIR /app
 
 # The MCP dependencies are installed alongside the base ones because the

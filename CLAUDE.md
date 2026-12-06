@@ -100,6 +100,7 @@ wiseau/
 │   │   │                   #   headings, furniture, continuation, captions, footnotes, cross_tables
 │   │   ├── figures.py      # figure/table images for POST /convert/bundle (ADR-052)
 │   │   ├── cleaner.py      # regex/Unicode normalization (always runs)
+│   │   ├── hyphenation.py  # the normalizer's line-end hyphen rejoining (ADR-060)
 │   │   ├── chapters.py     # split converted Markdown into chapters (ADR-030)
 │   │   ├── keywords.py     # rank a document's keywords across methods (ADR-032/033)
 │   │   └── naming.py       # the one filename rule: chapters + batches (ADR-031)

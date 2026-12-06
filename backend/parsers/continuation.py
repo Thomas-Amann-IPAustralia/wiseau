@@ -16,7 +16,9 @@ This pass finds those breaks and records them as `continues_from` relations
 
 A line-end hyphen stays in the text (`pig-` / `mented`): whether it is a soft
 hyphen or a real one is not something this pass can know, so the join is the
-recorded operation and the reader (or a later step) decides.
+recorded operation and a later step decides. That step is the normalizer
+(`hyphenation.py`, ADR-060), which rejoins the word in the Markdown; the IR keeps
+both texts as read.
 
 The test, all of it required:
 

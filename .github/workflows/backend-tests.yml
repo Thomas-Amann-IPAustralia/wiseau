@@ -93,6 +93,21 @@ jobs:
       - name: Confirm Tesseract OCR engine is present in the image
         run: docker exec md-engine tesseract --version
 
+      - name: Rejoin a word broken at a line end inside the container (ADR-060)
+        run: |
+          # The image writes Tesseract's English word list at build time; the
+          # normaliser must read it and use it to keep a compound's hyphen.
+          docker exec -i md-engine python - <<'PY'
+          from parsers import hyphenation
+          from parsers.cleaner import clean_markdown
+
+          words = hyphenation.word_list()
+          assert words and len(words) > 100_000, "the image's word list is missing"
+          out = clean_markdown("we study con-\nversations over the long-\nterm")
+          assert out == "we study conversations\nover the long-term\n", repr(out)
+          print("in-container hyphen rejoining OK")
+          PY
+
       - name: OCR a scanned page inside the container (end-to-end)
         run: |
           # Build an image-only (no text layer) PDF with PyMuPDF, then run it

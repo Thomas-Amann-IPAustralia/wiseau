@@ -9,6 +9,12 @@ dashes and the ellipsis are what the document says, so they pass through as
 printed rather than being flattened to `' " - -- ...`. Only characters a reader
 cannot see (no-break space, zero-width space, byte-order mark) are rewritten.
 
+It rejoins **words broken by a hyphen at a line end** (ADR-060): `con-` /
+`versations` becomes `conversations`, while a compound that falls at a line
+end keeps its hyphen (`long-term`). The break is the page's line width, not
+the text; a hyphen inside a line is printed punctuation and is kept. The rules
+are in `hyphenation.py`.
+
 It also drops **base64 data-URI payloads** (ADR-024). Several extractors inline
 images directly into the Markdown — a single screenshot then becomes tens of
 thousands of characters of unreadable base64 that dwarfs the document it
@@ -20,6 +26,8 @@ from __future__ import annotations
 
 import re
 import unicodedata
+
+from .hyphenation import rejoin_line_end_hyphens
 
 # Invisible characters that carry no printed content, mapped to what a reader
 # sees. Typographic punctuation (curly quotes, en and em dashes, the ellipsis)
@@ -80,6 +88,10 @@ def clean_markdown(text: str) -> str:
     # Collapse runs of blank lines and strip trailing whitespace.
     text = _TRAILING_WS.sub("", text)
     text = _MULTI_BLANK_LINE.sub("\n\n", text)
+
+    # Rejoin words a line end broke ("con-" / "versations"; ADR-060). After the
+    # trailing-space strip, so "con- " at a line end is seen as the same break.
+    text = rejoin_line_end_hyphens(text)
 
     # Guarantee a single trailing newline.
     return text.strip() + "\n"
