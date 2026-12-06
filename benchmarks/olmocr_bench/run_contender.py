@@ -7,10 +7,10 @@ comparable with the public leaderboard's except for the input:
 
   marker     marker-pdf 1.10.1 (Datalab): Surya OCR, layout and table models,
              force_ocr on, use_llm OFF (as run_marker.py: "plain marker"), with
-             Marker's own CPU batch sizes instead of run_marker.py's GPU ones
+             Marker's own batch sizes instead of run_marker.py's (see load_marker)
   paddlevl   PaddleOCR-VL 1.8 (PaddlePaddle; PaddleOCR 3.8's default pipeline):
              PP-DocLayoutV4 layout detection, then a 0.9B vision-language model
-             reads each region (as run_paddlevl.py), on the CPU (device="cpu")
+             reads each region, with run_paddlevl.py's defaults
   paddlevl-v1  the same with pipeline_version="v1" (PP-DocLayoutV2 and the
              original PaddleOCR-VL-0.9B), the release on the public leaderboard
 
@@ -21,7 +21,10 @@ stopped. A page that raises is written empty and its error recorded.
 
 --sample N takes a seeded random N pages per category (seed `SAMPLE_SEED`), the
 same pages for every contender, so all candidates can be scored on that subset
-(score.py --subset).
+(score.py --subset). --device cuda runs on the first GPU (the Kaggle T4 run,
+kaggle/contenders_kernel.py); the default is the CPU. The device changes speed,
+not what the benchmark measures: both libraries pick their own precision and
+batch sizes per device, as they do for the leaderboard.
 
   /home/user/bench-venvs/marker/bin/python benchmarks/olmocr_bench/run_contender.py marker --sample 40
 """
@@ -55,17 +58,19 @@ def _cpu() -> float:
     return own.ru_utime + own.ru_stime + kids.ru_utime + kids.ru_stime
 
 
-def load_marker():
+def load_marker(device: str):
+    # Surya reads TORCH_DEVICE when its settings are first imported
+    os.environ["TORCH_DEVICE"] = device
     from marker.config.parser import ConfigParser
     from marker.converters.pdf import PdfConverter
     from marker.models import create_model_dict
     from marker.output import text_from_rendered
 
     # olmocr/bench/runners/run_marker.py's settings, except its batch sizes
-    # (recognition 256, layout 48, ...): those are sized for a GPU, and on this
-    # 15 GB CPU machine they took the process past 13.9 GB and it was killed.
+    # (recognition 256, layout 48, ...): those are sized for a large GPU, and on
+    # a 15 GB CPU machine they took the process past 13.9 GB and it was killed.
     # Batch size sets throughput and memory, not what is read, so Marker's own
-    # CPU defaults are used.
+    # per-device defaults are used on the CPU and the T4 alike.
     config = {
         "force_ocr": True,
         "use_llm": False,
@@ -80,11 +85,12 @@ def load_marker():
     return convert
 
 
-def load_paddlevl(version: str | None = None):
+def load_paddlevl(device: str, version: str | None = None):
     from paddleocr import PaddleOCRVL
 
-    # run_paddlevl.py uses the defaults on a GPU; here only the device differs
-    pipeline = PaddleOCRVL(device="cpu", **({"pipeline_version": version} if version else {}))
+    # run_paddlevl.py's defaults; the device is named so the CPU probe is explicit
+    pipeline = PaddleOCRVL(device="gpu:0" if device == "cuda" else "cpu",
+                           **({"pipeline_version": version} if version else {}))
 
     def convert(pdf: Path) -> str:
         output = pipeline.predict(str(pdf))
@@ -92,7 +98,8 @@ def load_paddlevl(version: str | None = None):
     return convert
 
 
-LOADERS = {"marker": load_marker, "paddlevl": load_paddlevl, "paddlevl-v1": lambda: load_paddlevl("v1")}
+LOADERS = {"marker": load_marker, "paddlevl": load_paddlevl,
+           "paddlevl-v1": lambda device: load_paddlevl(device, "v1")}
 
 
 def main() -> None:
@@ -101,9 +108,10 @@ def main() -> None:
     ap.add_argument("--categories", nargs="*", default=list(CATEGORIES))
     ap.add_argument("--sample", type=int, default=None, help="seeded pages per category (default: all)")
     ap.add_argument("--limit", type=int, default=None, help="first N of those (smoke runs)")
+    ap.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     args = ap.parse_args()
 
-    convert = LOADERS[args.contender]()
+    convert = LOADERS[args.contender](args.device)
     out_root = OUT / args.contender
     warm = sorted((DATA / "tables").glob("*.pdf"))[-1]   # model loading and first-call costs, not timed
     t0 = time.perf_counter()
@@ -129,8 +137,8 @@ def main() -> None:
             dest.write_text(md or "", encoding="utf-8")
             timings[pdf.name] = {"s": round(wall, 2), "cpu_s": round(cpu, 2), **({"error": error} if error else {})}
             rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
-            timings["_run"] = {"cpus": os.cpu_count(), "peak_rss_mb": round(rss), "sample": args.sample,
-                               "sample_seed": SAMPLE_SEED}
+            timings["_run"] = {"cpus": os.cpu_count(), "device": args.device, "peak_rss_mb": round(rss),
+                               "sample": args.sample, "sample_seed": SAMPLE_SEED}
             timing_path.write_text(json.dumps(dict(sorted(timings.items())), indent=1) + "\n")
             print(f"{args.contender} {cat} {i}/{len(pdfs)} {wall:.1f}s{' ERROR ' + error if error else ''}",
                   flush=True)

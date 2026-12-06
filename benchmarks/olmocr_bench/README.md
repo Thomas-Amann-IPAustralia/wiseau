@@ -15,6 +15,9 @@ same pixels, and AllenAI's own scorer marks them.
 | `score.py` | Scores every candidate with `olmocr.bench` (pip `olmocr==0.4.27`). Writes `results.json` (scores and 95% bootstrap intervals) and `tests.jsonl` (every test with each candidate's pass/fail and the scorer's reason). |
 | `timing.py` | Times a seeded sample of pages per engine on a quiet machine, and checks that the Markdown is byte-identical to the main run. Writes `outputs-timing.json`. |
 | `report.py` | Computes the diagnostics and the speed summary, and draws the chart. Writes `summary.json` and `docs/benchmarks/img/2026-12-05-*.png`. |
+| `run_contender.py` | Runs a leaderboard contender (`marker`, `paddlevl`, `paddlevl-v1`) over the same scans, configured as the benchmark's own runners configure it, on the CPU or (`--device cuda`) a GPU. `--sample 40` takes the same seeded 40 pages a category for every contender. |
+| `kaggle/` | `push_contenders.sh` and `contenders_kernel.py`: the contenders on all 579 pages on a free Kaggle T4 (see below). |
+| `cpu-probe/<contender>/` | The contenders' first pages on a 4 vCPU CPU, kept for their timings: the reason the full runs use a GPU. Not scored. |
 | `outputs/<candidate>/<category>/*.md` | Every candidate's output, committed so the scores can be checked again without re-running anything. `timings/` holds each run's per-page seconds. |
 
 `data/` (the benchmark download and the image-only pages, about 250 MB) is
@@ -79,6 +82,40 @@ HF_HOME=$HOME/hf backend/.venv/bin/python benchmarks/olmocr_bench/timing.py fast
 
 The scorer imports `playwright` for its math tests. None of the categories here
 has a math test, so no browser needs to be installed.
+
+## Leaderboard contenders (Marker, PaddleOCR-VL)
+
+Each contender gets its own environment; their pins conflict with the backend's
+and with each other's:
+
+```bash
+python -m venv ~/bench-venvs/marker && ~/bench-venvs/marker/bin/pip install marker-pdf==1.10.1 six
+```
+
+```bash
+python -m venv ~/bench-venvs/paddle && ~/bench-venvs/paddle/bin/pip install paddlepaddle==3.2.2 "paddleocr[doc-parser]==3.8.0"
+```
+
+PaddleOCR fetches its models from Hugging Face with `PADDLE_PDX_MODEL_SOURCE=huggingface`.
+Where the proxy refuses Hugging Face's Xet storage (`cas-server.xethub.hf.co`),
+`HF_HUB_DISABLE_XET=1` makes it download over plain HTTPS.
+
+On a CPU a page takes minutes (Marker: 7 to 24 minutes a page on 4 vCPU), so the
+full set runs on a free Kaggle T4. It needs a Kaggle account and API credential
+(`docs/kaggle-gpu-guide.md`, Part 1):
+
+```bash
+KAGGLE_USERNAME=<user> benchmarks/olmocr_bench/kaggle/push_contenders.sh
+```
+
+```bash
+KAGGLE_USERNAME=<user> benchmarks/olmocr_bench/kaggle/push_contenders.sh fetch
+```
+
+`fetch` puts each contender's pages in `outputs/<contender>/`, where `score.py`
+finds them, and the kernel log and GPU memory samples in `kaggle/runs/<date>/`.
+If the run was cut short, score the seeded sample every contender finished
+(`score.py --subset paddlevl`, for example).
 
 ## Attribution
 
