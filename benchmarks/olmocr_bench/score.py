@@ -24,6 +24,10 @@ candidate that has those pages: a contender run on a seeded sample
 (run_contender.py --sample) is compared with the others on the same pages. That
 writes results-subset-CAND.json and tests-subset-CAND.jsonl instead, so the
 full-benchmark results are left as they are.
+
+With --tag NAME the files are results-NAME.json and tests-NAME.jsonl: for
+candidates scored after the write-up (renormalize.py's), so results.json, whose
+bootstrap intervals depend on which candidates share its run, stays as published.
 """
 from __future__ import annotations
 
@@ -33,6 +37,7 @@ import random
 import sys
 from pathlib import Path
 
+import numpy as np
 from olmocr.bench.benchmark import evaluate_candidate
 from olmocr.bench.tests import BaselineTest, load_tests
 from olmocr.bench.utils import calculate_bootstrap_ci
@@ -49,11 +54,17 @@ CATEGORIES = {
 
 
 def main() -> None:
-    random.seed(0)   # the bootstrap's resampling
+    # The bootstrap resamples with numpy's global generator, unseeded upstream. Until
+    # 2026-12-06 only `random` was seeded and the tests were unsorted, so intervals
+    # moved in the third decimal from run to run (the scores never did).
+    random.seed(0)
+    np.random.seed(0)
     args = sys.argv[1:]
-    subset = None
+    subset = name = None
     if args[:1] == ["--subset"]:
         subset, args = args[1], args[2:]
+    if args[:1] == ["--tag"]:
+        name, args = args[1], args[2:]
     candidates = args or sorted(p.name for p in OUT.iterdir() if p.is_dir())
     results: dict[str, dict] = {}
     rows: dict[str, dict] = {}
@@ -82,7 +93,9 @@ def main() -> None:
                 raise SystemExit(f"{cand}/{cat}: {errors[:3]}")
             passed = {t.id: ok for pages in per_pdf.values() for page in pages.values() for t, ok, _ in page}
             why = {t.id: expl for pages in per_pdf.values() for page in pages.values() for t, _, expl in page}
-            main_tests = [t for t in tests if t.type != "baseline"]
+            # by id: the bootstrap draws from this list, and load_tests() does not keep
+            # one order from run to run, so an unsorted list moved the intervals
+            main_tests = sorted((t for t in tests if t.type != "baseline"), key=lambda t: t.id)
             scores = [1.0 if passed[t.id] else 0.0 for t in main_tests]
             base = [1.0 if passed[t.id] else 0.0 for t in tests if t.type == "baseline"]
             lo, hi = calculate_bootstrap_ci(scores, n_bootstrap=1000, ci_level=0.95)
@@ -108,10 +121,10 @@ def main() -> None:
     for cand, cats in results.items():
         cats["_macro_shared"] = {"categories": shared,
                                  "score": round(sum(cats[c]["score"] for c in shared) / len(shared), 4)}
-    tag = f"-subset-{subset}" if subset else ""
+    tag = f"-subset-{subset}" if subset else f"-{name}" if name else ""
     (HERE / f"results{tag}.json").write_text(json.dumps(results, indent=1) + "\n")
     with open(HERE / f"tests{tag}.jsonl", "w", encoding="utf-8") as f:
-        for row in rows.values():
+        for row in sorted(rows.values(), key=lambda r: (r["category"], r["id"])):   # stable order
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
     print("shared categories:", shared)
 

@@ -15,6 +15,8 @@ same pixels, and AllenAI's own scorer marks them.
 | `score.py` | Scores every candidate with `olmocr.bench` (pip `olmocr==0.4.27`). Writes `results.json` (scores and 95% bootstrap intervals) and `tests.jsonl` (every test with each candidate's pass/fail and the scorer's reason). |
 | `timing.py` | Times a seeded sample of pages per engine on a quiet machine, and checks that the Markdown is byte-identical to the main run. Writes `outputs-timing.json`. |
 | `report.py` | Computes the diagnostics and the speed summary, and draws the chart. Writes `summary.json` and `docs/benchmarks/img/2026-12-05-*.png`. |
+| `renormalize.py` | Runs only the current normalizer over a committed candidate (`fast` → `fast-adr060`): what a normalizer change gives, without running the OCR again. `--check OLD NEW` verifies that shortcut on documents converted both ways. |
+| `dehyphenate_probe.py` | Sized ADR-060 before it shipped: rejoins line-end hyphens in copies of the outputs (Acrobat's too) and scores them into `probes/dehyphenate/`. |
 | `run_contender.py` | Runs a leaderboard contender (`marker`, `paddlevl`, `paddlevl-v1`) over the same scans, configured as the benchmark's own runners configure it, on the CPU or (`--device cuda`) a GPU. `--sample 40` takes the same seeded 40 pages a category for every contender. |
 | `kaggle/` | `push_contenders.sh` and `contenders_kernel.py`: the contenders on all 579 pages on a free Kaggle T4 (see below). |
 | `cpu-probe/<contender>/` | The contenders' first pages on a 4 vCPU CPU, kept for their timings: the reason the full runs use a GPU. Not scored. |
@@ -69,7 +71,22 @@ python -m venv /tmp/benchvenv && /tmp/benchvenv/bin/pip install --no-deps olmocr
 ```
 
 ```bash
-/tmp/benchvenv/bin/python benchmarks/olmocr_bench/score.py
+/tmp/benchvenv/bin/python benchmarks/olmocr_bench/score.py accurate acrobat26 fast fast@published
+```
+
+Name the candidates: with none, `score.py` scores every folder in `outputs/`,
+and each candidate's bootstrap interval depends on which others share the run.
+The scores reproduce exactly. The published intervals came from a bootstrap
+that was not yet seeded (fixed 2026-12-06), so a re-run moves them by up to
+0.004; runs since then are byte-identical. Later candidates are scored into
+their own files with `--tag`:
+
+```bash
+backend/.venv/bin/python benchmarks/olmocr_bench/renormalize.py fast accurate --tag adr060
+```
+
+```bash
+/tmp/benchvenv/bin/python benchmarks/olmocr_bench/score.py --tag adr060 fast-adr060 accurate-adr060
 ```
 
 ```bash
@@ -114,8 +131,14 @@ KAGGLE_USERNAME=<user> benchmarks/olmocr_bench/kaggle/push_contenders.sh fetch
 
 `fetch` puts each contender's pages in `outputs/<contender>/`, where `score.py`
 finds them, and the kernel log and GPU memory samples in `kaggle/runs/<date>/`.
-If the run was cut short, score the seeded sample every contender finished
-(`score.py --subset paddlevl`, for example).
+Commit them straight away, then score them beside wiseau as it now stands:
+
+```bash
+/tmp/benchvenv/bin/python benchmarks/olmocr_bench/score.py --tag contenders accurate-adr060 acrobat26 fast-adr060 marker paddlevl paddlevl-v1
+```
+
+If the run was cut short, score the seeded sample every contender finished:
+`score.py --subset paddlevl` scores every candidate on the pages `paddlevl` has.
 
 ## Attribution
 

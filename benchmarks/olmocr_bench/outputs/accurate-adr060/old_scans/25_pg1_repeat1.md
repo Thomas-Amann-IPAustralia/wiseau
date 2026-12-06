@@ -1,0 +1,25 @@
+Ae a
+
+Business SEFORE REFERS. BY PERMISSION TO
+Act U. S COURTS AT WASHINGTON. THE NATIONAL BANK OF WASHINGTON
+COLUMBIA AND MARYLAND. CABLE ADDRESS: “'DLACY’'
+
+Att Courts or tHE DistarictT oF
+4. S. DEPARTMENTS.
+
+r
+
+LAW OFFICES
+WILLIAM H. DELACY
+yr 5 || 4 SECOND FLOOR, BARRISTER BUILDING
+TELEPHONE, MAIN No. 8660
+WASHINGTON. D.C.
+May 22, 1914.
+
+Dear Col. Roosevelt:-
+
+Welcome heme! and every good
+
+luck attend you.
+
+Sincerely yours,

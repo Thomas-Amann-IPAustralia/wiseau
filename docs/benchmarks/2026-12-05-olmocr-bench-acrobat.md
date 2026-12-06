@@ -18,6 +18,13 @@ columns, where wiseau reads straight across the gap. GPU vision-language
 models on the public leaderboard score well above both, at the price of a
 GPU or a per-page fee.
 
+**Update (2026-12-06).** Since this was written, wiseau rejoins words
+broken by a hyphen at a line end (ADR-060, API 0.19.0). On the same scans Fast
+now passes **64.5%** of the multi-column checks (from 51.5%) and 64.5% of the
+small-print checks (from 60.6%); Accurate 63.6% and 64.5%. Tables are
+unchanged. See [After this write-up](#after-this-write-up-line-end-hyphens-rejoined).
+The rest of this document reports the 2026-12-05 run as it was.
+
 ![Scores by category](img/2026-12-05-olmocr-bench-scores.png)
 
 ## Material and method
@@ -256,6 +263,29 @@ conversion, the benchmark says this:
 - **GPU vision-language models still score higher.** wiseau's case is not
   that it beats them, but that it is free, local and gives the same output
   every time.
+
+## After this write-up: line-end hyphens rejoined
+
+The cheapest gap above, words split by a hyphen at a line end, was closed the
+next day (ADR-060). The normalizer rejoins such a word. Real compounds keep
+their hyphen: the document's own spelling decides first, then the word list
+inside Tesseract's English model, which wiseau already installs.
+
+The OCR is unchanged, so the committed pages were put through the new
+normalizer (`renormalize.py`). That shortcut was checked against full
+conversions of the 15 test PDFs. The new pages are scored in `results-adr060.json`.
+
+| Category | Fast before → after | Accurate before → after |
+|---|---|---|
+| Multi-column (884) | 51.5 → **64.5** | 50.4 → **63.6** |
+| Dense small print (442) | 60.6 → **64.5** | 60.6 → **64.5** |
+| Old scans (526) | 18.1 → 19.0 | 18.1 → 19.0 |
+| Tables (1,020) | 0.3 → 0.3 | 40.5 → 40.5 |
+
+Fast gains 137 checks and Accurate 138; neither loses a check it passed
+before. Acrobat's text layer, put through the same rule
+(`dehyphenate_probe.py`), would rise from 49.4 to 61.4 on multi-column. The
+rule is not tuned to wiseau's output.
 
 ## Not done
 
