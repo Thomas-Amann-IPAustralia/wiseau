@@ -18,3 +18,7 @@ env/
 
 # olmOCR-Bench downloads and image-only pages (benchmarks/olmocr_bench/prepare.py)
 benchmarks/olmocr_bench/data/
+
+# Derived copies a probe rewrites from committed outputs (dehyphenate_probe.py rebuilds them)
+benchmarks/olmocr_bench/probes/*/outputs/
+benchmarks/olmocr_bench/probes/*/tests.jsonl

@@ -1,0 +1,41 @@
+{
+ "fast+dehyph-simple": {
+  "default: solid": 1976,
+  "document: solid": 1244,
+  "document: hyphenated": 52
+ },
+ "fast+dehyph": {
+  "word list: solid": 1283,
+  "document: solid": 1244,
+  "default: solid": 530,
+  "two words: hyphenated": 108,
+  "word list: hyphenated": 55,
+  "document: hyphenated": 52
+ },
+ "accurate+dehyph-simple": {
+  "default: solid": 1980,
+  "document: solid": 1248,
+  "document: hyphenated": 53
+ },
+ "accurate+dehyph": {
+  "word list: solid": 1284,
+  "document: solid": 1248,
+  "default: solid": 530,
+  "two words: hyphenated": 112,
+  "word list: hyphenated": 54,
+  "document: hyphenated": 53
+ },
+ "acrobat26+dehyph-simple": {
+  "default: solid": 1911,
+  "document: solid": 1108,
+  "document: hyphenated": 51
+ },
+ "acrobat26+dehyph": {
+  "word list: solid": 1142,
+  "document: solid": 1108,
+  "default: solid": 604,
+  "two words: hyphenated": 113,
+  "word list: hyphenated": 52,
+  "document: hyphenated": 51
+ }
+}
